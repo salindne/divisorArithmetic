@@ -19,8 +19,8 @@
 //Constant: f6,f5,f4,f3,f2,f1,f0,h3,h2,h1,h0,y3,y2,y1,y0,d9,d8,d7,d6,d5,d4,d3,d2,d1,d0,c5,c4,c3,c2,c1,c0
 
 ///////////////////////////////////////////////////////////////////////////////
-// Deg01ADDUP():         
-// Input:     u0,v0: Mumford coordinates for divisor D=<x + u0,v0,1> in  
+// Deg10ADDUP():         
+// Input:     u1_0,v1_0: Mumford coordinates for divisor D=<x + u1_0,v1_0,1> in  
 //                   reduced basis.
 // Implicitly 1,0,0: Mumford coordinates for divisor D=<1,0,0> in reduced 
 //                   basis.       
@@ -31,21 +31,21 @@
 //         for reduceed and balanced Dp ~ D.               
 // Description: Explicit computation for adding <1,0,0> and degree 1 divisor.          
 ///////////////////////////////////////////////////////////////////////////////
-Deg01ADDUP:= function(u0,v0,ccs)  
+Deg10ADDUP:= function(u1_0,v1_0,ccs)  
     /* //startIGNORE
     //Poly Dev Testing
-    FF:=Parent(u0);
+    FF:=Parent(u1_0);
     R<x>:=PolynomialRing(FF);
     f := R!ccs[1][1];
     h := R!ccs[1][2];
     V := R!ccs[1][3];
-    u := x + u0;
-    v := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + v0;
+    u1 := x + u1_0;
+    v1 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + v1_0;
 
     //Formulation
-    upp := ExactQuotient(f - v*(v +  h),u);
+    upp := ExactQuotient(f - v1*(v1 +  h),u1);
     upp := upp/LeadingCoefficient(upp);                 
-    vpp := V - (v + h + V) mod upp;
+    vpp := V - (v1 + h + V) mod upp;
     npp := 2- Degree(upp);
     
     return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),npp; 
@@ -57,8 +57,8 @@ Deg01ADDUP:= function(u0,v0,ccs)
     d7:= ccs[2][1][8];
     d8:= ccs[2][1][9];
 
-    //z := (f - h*v - v^2)/c3; 
-    z3 := v0 - yn0;
+    //z := (f - h*v1 - v1^2)/c3; 
+    z3 := v1_0 - yn0;
     //z2 := d8;
     //z1 := d7 - vh0*yn1;
 
@@ -70,24 +70,24 @@ Deg01ADDUP:= function(u0,v0,ccs)
         end if;//d8
 
         w2  := d8^-1;
-        up0 := w2*(d7 - v0*yn1) - u0;
+        up0 := w2*(d7 - v1_0*yn1) - u1_0;
         t1 := up0^2;
-        vp0 := -up0*(f4 + t1 + t1) - v0;
+        vp0 := -up0*(f4 + t1 + t1) - v1_0;
 
         if ADD_DEBUG then "ADD01"; end if;
         return 0,1,up0,yn1,vp0,1; 
     end if;//z3
        
-    //up := ExactQuotient (z,u);
+    //up := ExactQuotient (z,u1);
     //up := up / LeadingCoefficient(up);   
     w2  := z3^-1;
-    up1 := w2*d8 - u0;
-    up0 := w2*(d7 - v0*yn1) - u0*up1;
+    up1 := w2*d8 - u1_0;
+    up0 := w2*(d7 - v1_0*yn1) - u1_0*up1;
 
-    //vp := Vpl - (Vpl + v + h) mod up;
+    //vp := Vpl - (Vpl + v1 + h) mod up;
     t0  := up1^2 - up0;
     vp1 := t0 + t0 - yn1;
-    vp0 := up0*(up1 + up1) - v0;
+    vp0 := up0*(up1 + up1) - v1_0;
 
     if ADD_DEBUG then "ADD02"; end if;
     return 1,up1,up0,vp1,vp0,0; 
@@ -95,8 +95,8 @@ end function;
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// Deg01ADDDWN():         
-// Input:     u0,v0: Mumford coordinates for divisor D=<x + u0,v0,0> in  
+// Deg10ADDDWN():         
+// Input:     u1_0,v1_0: Mumford coordinates for divisor D=<x + u1_0,v1_0,0> in  
 //                   reduced basis.
 // Implicitly 1,0,2: Mumford coordinates for divisor D=<1,0,2> in reduced 
 //                   basis.       
@@ -107,22 +107,22 @@ end function;
 //         for reduceed and balanced Dp ~ D.               
 // Description: Explicit computation for adding <1,0,2> and degree 1 divisor.       
 ///////////////////////////////////////////////////////////////////////////////
-Deg01ADDDWN:= function(u0,v0,ccs)
+Deg10ADDDWN:= function(u1_0,v1_0,ccs)
     /*//startIGNORE
     //Poly Dev Testing
-    FF:=Parent(u0);
+    FF:=Parent(u1_0);
     R<x>:=PolynomialRing(FF);
     f := R!ccs[1][1];
     h := R!ccs[1][2];
     V := R!ccs[1][3];
-    u := x + u0;
-    v := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + v0;
+    u1 := x + u1_0;
+    v1 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + v1_0;
 
     //Formulation
-    v := -V-h - ((-V-h - v) mod u);
-    upp := ExactQuotient(f - v*(v +  h),u);
+    v1 := -V-h - ((-V-h - v1) mod u1);
+    upp := ExactQuotient(f - v1*(v1 +  h),u1);
     upp := upp/LeadingCoefficient(upp);                 
-    vpp := V - (v + h + V) mod upp;
+    vpp := V - (v1 + h + V) mod upp;
     
     return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),0; 
     */ //endIGNORE
@@ -133,15 +133,15 @@ Deg01ADDDWN:= function(u0,v0,ccs)
     d8:= ccs[2][1][9];
     f4 := ccs[1][1][5];
 
-    //v:= -V-h - ((-V-h - v) mod u);        
-    t0 := u0^2;                        
-    vp0 := -v0 - u0*(f4 + t0 + t0);
+    //v1:= -V-h - ((-V-h - v1) mod u1);        
+    t0 := u1_0^2;                        
+    vp0 := -v1_0 - u1_0*(f4 + t0 + t0);
 
 
-    //z := (f - v*(v + h))/c3;
+    //z := (f - v1*(v1 + h))/c3;
     z3 := vp0 - yn0;
     //z2 := d8;
-    //z1 := d7 + v0*yn1;
+    //z1 := d7 + v1_0*yn1;
 
     if IsZero(z3) then
         if IsZero(d8) then
@@ -151,17 +151,17 @@ Deg01ADDDWN:= function(u0,v0,ccs)
         end if;//d8
 
         w2  := d8^-1;
-        up0 := w2*(d7 - vp0*yn1) - u0;
+        up0 := w2*(d7 - vp0*yn1) - u1_0;
         
         if ADD_DEBUG then "ADD04"; end if;
         return 0,1,up0,yn1,vp0,0;
     end if;//z3
 
-    //up := ExactQuotient (z,u);
+    //up := ExactQuotient (z,u1);
     //up := up / LeadingCoefficient(up);
     w2  := z3^-1;
-    up1 := w2*d8 - u0;
-    up0 := w2*(d7 - vp0*yn1) - u0*up1;
+    up1 := w2*d8 - u1_0;
+    up0 := w2*(d7 - vp0*yn1) - u1_0*up1;
 
     if ADD_DEBUG then "ADD05"; end if;
     return 1,up1,up0,yn1,vp0,0;
@@ -169,9 +169,9 @@ end function;
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// Deg02ADDUP():         
-// Input: u1,u0,v1,v0: Mumford coordinates for divisor   
-//                     D=<x^2 + u1x + u0, v1x + v0, 0> in reduced basis.
+// Deg20ADDUP():         
+// Input: u1_1,u1_0,v1_1,v1_0: Mumford coordinates for divisor   
+//                     D=<x^2 + u1x + u1_0, v1x + v1_0, 0> in reduced basis.
 //   Implicitly 1,0,0: Mumford coordinates for divisor D=<1,0,0> in reduced 
 //                     basis.       
 //                ccs: Table of curve constants and precomputations, see 
@@ -181,21 +181,21 @@ end function;
 //         for reduceed and balanced Dp ~ D.               
 // Description: Explicit computation for adding <1,0,0> and degree 2 divisor.          
 ///////////////////////////////////////////////////////////////////////////////
-Deg02ADDUP:= function(u1,u0,v1,v0,ccs)
+Deg20ADDUP:= function(u1_1,u1_0,v1_1,v1_0,ccs)
     /* //startIGNORE
     //Poly Dev Testing
-    FF:=Parent(u0);
+    FF:=Parent(u1_0);
     R<x>:=PolynomialRing(FF);
     f := R!ccs[1][1];
     h := R!ccs[1][2];
     V := R!ccs[1][3];
-    u := x^2 + u1*x + u0;
-    v := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + v1*x + v0;
+    u1 := x^2 + u1_1*x + u1_0;
+    v1 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + v1_1*x + v1_0;
 
     //Formulation
-    upp := ExactQuotient(f - v*(v +  h),u);
+    upp := ExactQuotient(f - v1*(v1 +  h),u1);
     upp := upp/LeadingCoefficient(upp);                 
-    vpp := V - (v + h + V) mod upp;
+    vpp := V - (v1 + h + V) mod upp;
     npp := 2- Degree(upp);
     
     return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),npp; 
@@ -207,9 +207,9 @@ Deg02ADDUP:= function(u1,u0,v1,v0,ccs)
     f2:= ccs[1][1][3];
 
 
-    //z := (f - v*(v + h))/c3;
-    z1 := v1 - yn1;
-    z0 := v0 - yn0;
+    //z := (f - v1*(v1 + h))/c3;
+    z1 := v1_1 - yn1;
+    z0 := v1_0 - yn0;
     
     if IsZero(z1) then  
         if IsZero(z0) then
@@ -219,25 +219,25 @@ Deg02ADDUP:= function(u1,u0,v1,v0,ccs)
         end if;//z0
 
         w2:= z0^-1;
-        up0:= w2*(f2 - v1^2)/2 - u1;
+        up0:= w2*(f2 - v1_1^2)/2 - u1_1;
         t0 := up0^2;
-        vp0:= -up0*(f4 + t0 + t0) - v0;
+        vp0:= -up0*(f4 + t0 + t0) - v1_0;
     
         if ADD_DEBUG then "ADD07"; end if;
         return 0,1,up0,yn1,vp0,1; 
     end if;//z1
 
-    //up := ExactQuotient (z,u);
+    //up := ExactQuotient (z,u1);
     //up := up / LeadingCoefficient(up);
     w2  := z1^-1;
-    up1 := w2*z0 - u1;
-    up0 := w2*(f2 - v1^2)/2 - u0 - u1*up1;
+    up1 := w2*z0 - u1_1;
+    up0 := w2*(f2 - v1_1^2)/2 - u1_0 - u1_1*up1;
 
-    //vp := Vpl - (Vpl + v + h) mod up;
+    //vp := Vpl - (Vpl + v1 + h) mod up;
     t0  := up1^2 - up0;
     t1  := up1 + up1;
-    vp1 := t0 + t0 - v1;
-    vp0 := t1*up0 - v0;
+    vp1 := t0 + t0 - v1_1;
+    vp0 := t1*up0 - v1_0;
 
     if ADD_DEBUG then "ADD08"; end if;
     return 1,up1,up0,vp1,vp0,0; 
@@ -245,9 +245,9 @@ end function;
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// Deg02ADDDWN():         
-// Input: u1,u0,v1,v0: Mumford coordinates for divisor 
-//                     D=<x^2 + u1x + u0, v1x + v0, 0> in reduced basis.
+// Deg20ADDDWN():         
+// Input: u1_1,u1_0,v1_1,v1_0: Mumford coordinates for divisor 
+//                     D=<x^2 + u1x + u1_0, v1x + v1_0, 0> in reduced basis.
 //   Implicitly 1,0,2: Mumford coordinates for divisor D=<1,0,2> in reduced 
 //                     basis.       
 //                ccs: Table of curve constants and precomputations, see 
@@ -257,22 +257,22 @@ end function;
 //         for reduceed and balanced Dp ~ D.               
 // Description: Explicit computation for adding <1,0,2> and degree 2 divisor.          
 ///////////////////////////////////////////////////////////////////////////////
-Deg02ADDDWN:= function(u1,u0,v1,v0,ccs)
+Deg20ADDDWN:= function(u1_1,u1_0,v1_1,v1_0,ccs)
     /* //startIGNORE
     //Poly Dev Testing
-    FF:=Parent(u0);
+    FF:=Parent(u1_0);
     R<x>:=PolynomialRing(FF);
     f := R!ccs[1][1];
     h := R!ccs[1][2];
     V := R!ccs[1][3];
-    u := x^2 + u1*x + u0;
-    v := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + v1*x + v0;
+    u1 := x^2 + u1_1*x + u1_0;
+    v1 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + v1_1*x + v1_0;
 
     //Formulation
-    v := -V-h - ((-V-h - v) mod u);
-    upp := ExactQuotient(f - v*(v +  h),u);
+    v1 := -V-h - ((-V-h - v1) mod u1);
+    upp := ExactQuotient(f - v1*(v1 +  h),u1);
     upp := upp/LeadingCoefficient(upp);                 
-    vpp := V - (v + h + V) mod upp;
+    vpp := V - (v1 + h + V) mod upp;
     
     return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),0; 
     */ //endIGNORE
@@ -281,15 +281,15 @@ Deg02ADDDWN:= function(u1,u0,v1,v0,ccs)
     yn0:= ccs[1][3][1]; 
     yn1:= ccs[1][3][2];
 
-    //v := -V-h - (-V-h - v) mod u;
-    t1 := u1 + u1;
-    t2 := u0 - u1^2;
-    v1 := v1 + t2 + t2;
-    v0 := v0 - u0*t1; 
+    //v1 := -V-h - (-V-h - v1) mod u1;
+    t1 := u1_1 + u1_1;
+    t2 := u1_0 - u1_1^2;
+    v1_1 := v1_1 + t2 + t2;
+    v1_0 := v1_0 - u1_0*t1; 
 
-    //z := (f - h*v - v^2)/c3;
-    z1 := -v1 - yn1;
-    z0 := -v0 - yn0;
+    //z := (f - h*v1 - v1^2)/c3;
+    z1 := -v1_1 - yn1;
+    z0 := -v1_0 - yn0;
     
     if IsZero(z1) then  
         if IsZero(z0) then
@@ -299,72 +299,72 @@ Deg02ADDDWN:= function(u1,u0,v1,v0,ccs)
         end if;//z0
 
         w2  := z0^-1;
-        up0 := w2*(f2 - v1^2)/2 - u1;
-        //vp0 := -v0;
+        up0 := w2*(f2 - v1_1^2)/2 - u1_1;
+        //vp0 := -v1_0;
         
         if ADD_DEBUG then "ADD10"; end if;
-        return 0,1,up0,yn1,-v0,0; 
+        return 0,1,up0,yn1,-v1_0,0; 
     end if;//z1
     
     //u := ExactQuotient(z,u1);
-    //u := u/LeadingCoefficient(u);
+    //u1 := u1/LeadingCoefficient(u1);
     w2  := z1^-1;
     t2  := w2*z0;
-    up1 := t2 - u1;
-    up0 := w2*(f2 - v1^2)/2 - u0 - up1*u1;
+    up1 := t2 - u1_1;
+    up0 := w2*(f2 - v1_1^2)/2 - u1_0 - up1*u1_1;
 
     //v := V - (v1 + h + V) mod u;
-    //vp1 := -v1;
-    //vp0 := -v0;
+    //vp1 := -v1_1;
+    //vp0 := -v1_0;
 
     if ADD_DEBUG then "ADD11"; end if;
-    return 1,up1,up0,-v1,-v0,0; 
+    return 1,up1,up0,-v1_1,-v1_0,0; 
 end function;
 
 
 ///////////////////////////////////////////////////////////////////////////////
 // Deg1ADD():         
-// Input:  u0,v0: Mumford coordinates for divisor D=<x + u0,v0,n> in reduced
+// Input: u1_0,v1_0: Mumford coordinates for divisor D=<x + u1_0,v1_0,n> in reduced
 //                basis where 0<=n<=1 and n + np = 1
-//       up0,vp0: Mumford coordinates for divisor Dp=<x + up0,vp0,np> in reduced
+//        u2_0,v2_0: Mumford coordinates for divisor Dp=<x + u2_0,v2_0,np> in reduced
 //                basis where 0<=n<=1 and n + np = 1
-//           ccs: Table of curve constants and precomputations, see 
+//              ccs: Table of curve constants and precomputations, see 
 //                Precompuation in arb_splitG2_UTL.mag
 //      
 // Output: Mumford coordinates upp1,upp0,vpp1,vpp0 and balance weight npp for 
 //         for reduceed and balanced Dpp ~ D + Dp.               
 // Description: Explicit computation for adding two degree 1 divisors.                 
 ///////////////////////////////////////////////////////////////////////////////
-Deg1ADD:= function(u0,v0,up0,vp0,ccs)
+Deg1ADD:= function(u1_0,v1_0,u2_0,v2_0,ccs)
     /* //startIGNORE
     //Poly Dev Testing
-    FF:=Parent(u0);
+    FF:=Parent(u1_0);
     R<x>:=PolynomialRing(FF);
     f := R!ccs[1][1];
     h := R!ccs[1][2];
     V := R!ccs[1][3];
-    u := x + u0;
-    v := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!v0;
-    up := x + up0;
-    vp := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!vp0;
-    Q := quo<R | up>;
+    u1 := x + u1_0;
+    v1 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!v1_0;
+    u2 := x + u2_0;
+    v2 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!v2_0;
+    Q := quo<R | u2>;
     
     //Formulation
-    d := u mod up;
+    d := u1 mod u2;
     if IsZero(d) then
-        dw := (vp + v + h) mod up; 
+        dw := (v2 + v1 + h) mod u2; 
         if IsZero(dw) then
             return 0,0,1,Coeff(V,1),Coeff(V,0),1;
         end if;
-        k := ExactQuotient(f-v*(v + h),u);
-        s := k*R!(Q!dw^-1) mod up;
-        upp := u^2;
-        vpp := V - (V - v - u*s) mod upp;
+        k := ExactQuotient(f-v1*(v1 + h),u1);
+        s := k*R!(Q!dw^-1) mod u2;
+        upp := u1^2;
+        vpp := V - (V - v1 - u1*s) mod upp;
         return 1,Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),0;
     end if;
-    s := (vp - v)*R!(Q!d^-1) mod up;
-    upp := u*up;
-    vpp := V - (V - v - u*s) mod upp;
+    s := (v2 - v1)*R!(Q!d^-1) mod u2;
+    upp := u1*u2;
+    vpp := V - (V - v1 - u1*s) mod upp;
 
     return 1,Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),0;
      */ //endIGNORE
@@ -375,45 +375,45 @@ Deg1ADD:= function(u0,v0,up0,vp0,ccs)
     f1:= ccs[1][1][2];
     d1:= ccs[2][1][2];
 
-    //d = u mod up
-    d := u0 - up0;
+    //d = u1 mod u2
+    d := u1_0 - u2_0;
 
     if IsZero(d) then              
-        //upp := u^2;
-        upp0 := u0^2;
-        upp1 := u0 + u0;
+        //upp := u1^2;
+        upp0 := u1_0^2;
+        upp1 := u1_0 + u1_0;
 
-        //dw := ((v+ vp + h) mod u);
-        dw := v0 + vp0 + u0*f4 + upp0*upp1;
+        //dw := ((v1+ v2 + h) mod u1);
+        dw := v1_0 + v2_0 + u1_0*f4 + upp0*upp1;
         if IsZero(dw) then
             if ADD_DEBUG then "ADD12"; end if;
             return 0,0,1,yn1,yn0,1;
         end if;//dw
 
-        //k := ExactQuotient(f - v*(v + h), u);
-        //s0 := k/dw mod u;
-        t0 := v0 - yn0;
-        t2 := f1 + f4*v0 - u0*(d1 + d1 - upp1*(t0 + t0 + t0));
+        //k := ExactQuotient(f - v1*(v1 + h), u1);
+        //s0 := k/dw mod u1;
+        t0 := v1_0 - yn0;
+        t2 := f1 + f4*v1_0 - u1_0*(d1 + d1 - upp1*(t0 + t0 + t0));
         s0:= t2*dw^-1;
 
-        //vpp := V - ((V - s*u - v) mod upp);
+        //vpp := V - ((V - s*u1 - v1) mod upp);
         vpp1 := yn1 + s0;
-        vpp0 := v0 + s0*u0;
+        vpp0 := v1_0 + s0*u1_0;
 
         if ADD_DEBUG then "ADD13"; end if;
         return 1,upp1,upp0,vpp1,vpp0,0;
     end if;//d
 
-    //s0 = (vp - v)/d
-    s0 := (vp0 - v0)*d^-1;
+    //s0 = (v2 - v1)/d
+    s0 := (v2_0 - v1_0)*d^-1;
 
-    //upp = u*up
-    upp1 := u0 + up0;
-    upp0 := u0*up0;
+    //upp = u1*u2
+    upp1 := u1_0 + u2_0;
+    upp0 := u1_0*u2_0;
     
-    //vpp = V - (V - v - u*s) mod upp
+    //vpp = V - (V - v1 - u1*s) mod upp
     vpp1 := yn1 + s0;
-    vpp0 := v0 + u0*s0;
+    vpp0 := v1_0 + u1_0*s0;
                                                 
     if ADD_DEBUG then "ADD14"; end if;
     return 1, upp1, upp0, vpp1, vpp0, 0;
@@ -422,41 +422,41 @@ end function;
 
 ///////////////////////////////////////////////////////////////////////////////
 // Deg1ADDUP():         
-// Input:  u0,v0: Mumford coordinates for divisor D=<x + u0,v0,0> in reduced
+// Input: u1_0,v1_0: Mumford coordinates for divisor D=<x + u1_0,v1_0,0> in reduced
 //                basis.
-//       up0,vp0: Mumford coordinates for divisor Dp=<x + up0,vp0,0> in reduced
+//        u2_0,v2_0: Mumford coordinates for divisor Dp=<x + u2_0,v2_0,0> in reduced
 //                basis.
-//           ccs: Table of curve constants and precomputations, see 
+//              ccs: Table of curve constants and precomputations, see 
 //                Precompuation in arb_splitG2_UTL.mag
 //      
 // Output: Mumford coordinates upp1,upp0,vpp1,vpp0 and balance weight npp for 
 //         for reduceed and balanced Dpp ~ D + Dp.               
 // Description: Explicit computation for adding two degree 1 divisors.                 
 ///////////////////////////////////////////////////////////////////////////////
-Deg1ADDUP:= function(u0,v0,up0,vp0,ccs)
+Deg1ADDUP:= function(u1_0,v1_0,u2_0,v2_0,ccs)
     /* //startIGNORE
     //Poly Dev Testing
-    FF:=Parent(u0);
+    FF:=Parent(u1_0);
     R<x>:=PolynomialRing(FF);
     f := R!ccs[1][1];
     h := R!ccs[1][2];
     V := R!ccs[1][3];
-    u := x + u0;
-    v := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!v0;
-    up := x + up0;
-    vp := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!vp0;
-    Q := quo<R | up>;
+    u1 := x + u1_0;
+    v1 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!v1_0;
+    u2 := x + u2_0;
+    v2 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!v2_0;
+    Q := quo<R | u2>;
     
     //Formulation
-    d := u mod up;
+    d := u1 mod u2;
     if IsZero(d) then
         return 0,0,1,Coeff(V,1),Coeff(V,0),0;
     end if;
-    s := R!(Q!d^-1)*(vp - v) mod up;
-    k := ExactQuotient(f-v*(v + h),u);
-    upp := ExactQuotient(-s*(u*s + 2*v + h) + k, up); //M1:=ExactQuotient(u1*s-v2+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u:=-s*M1-M2;
+    s := R!(Q!d^-1)*(v2 - v1) mod u2;
+    k := ExactQuotient(f-v1*(v1 + h),u1);
+    upp := ExactQuotient(-s*(u1*s + 2*v1 + h) + k, u2); //M1:=ExactQuotient(u1*s-v2+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u1:=-s*M1-M2;
     upp := upp/LeadingCoefficient(upp);
-    vpp := V - (V + u*s + v + h) mod upp;
+    vpp := V - (V + u1*s + v1 + h) mod upp;
     npp := 2- Degree(upp);
 
     return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),npp;
@@ -469,21 +469,21 @@ Deg1ADDUP:= function(u0,v0,up0,vp0,ccs)
     f4 := ccs[1][1][5];
 
 
-    //d := u mod up;
-    d := u0 - up0;
+    //d := u1 mod u2;
+    d := u1_0 - u2_0;
     if IsZero(d) then
 
         if ADD_DEBUG then "ADD15"; end if;
         return 0,0,1,yn1,yn0,0;
     end if;//d
 
-    //sp := vp - v
-    sp0 := vp0 - v0;
+    //sp := v2 - v1
+    sp0 := v2_0 - v1_0;
 
-    //k := ExactQuotient(f-v*(v + h),u);
+    //k := ExactQuotient(f-v1*(v1 + h),u1);
     //z := k/c3
-    z0 := v0 - yn0;
-    //z1 := d8 - z0*u0;
+    z0 := v1_0 - yn0;
+    //z1 := d8 - z0*u1_0;
 
     if IsZero(sp0) then
         if IsZero(z0) then
@@ -492,35 +492,35 @@ Deg1ADDUP:= function(u0,v0,up0,vp0,ccs)
             return 0,0,1,yn1,yn0,2;
         end if;//z0
 
-        //upp := ExactQuotient(-k, u);
+        //upp := ExactQuotient(-k, u1);
         //upp  := upp/LeadingCoefficient(upp);
         w1   := z0^-1;
-        upp0 := w1*(d8 - z0*u0) - up0;
+        upp0 := w1*(d8 - z0*u1_0) - u2_0;
         
-        //vp  := V  - (V + v + h) mod upp;
+        //v2  := V  - (V + v1 + h) mod upp;
         t1 := upp0^2;
-        vpp0 := -upp0*(f4 + t1 + t1) - v0;
+        vpp0 := -upp0*(f4 + t1 + t1) - v1_0;
 
         if ADD_DEBUG then "ADD17"; end if;
         return 0,1,upp0,yn1,vpp0,1;
     end if;//sp0
 
 
-    //s0 := ((vp - vp)/u) mod up and 1/s0;
+    //s0 := ((v2 - v2)/u1) mod u2 and 1/s0;
     w0 := (sp0*d)^-1; //1/s0*d^2
     w1 := w0*d^2;      //1/s0
     s0 := w0*sp0^2; 
 
     //upp  := ExactQuotient(s*(u1*s + 2*v1 + h) - k, u2);
-    //up  := upp/LeadingCoefficient(upp);
+    //u2  := upp/LeadingCoefficient(upp);
     t1   := z0*w1;
-    upp1 := t1 - up0;
-    upp0 := -yn1 + w1*d8 - t1*u0 - s0/2 - up0*upp1;
+    upp1 := t1 - u2_0;
+    upp0 := -yn1 + w1*d8 - t1*u1_0 - s0/2 - u2_0*upp1;
 
-    //vp  := V - ((V - (-s*u1 - v1 - h)) mod up);
+    //v2  := V - ((V - (-s*u1 - v1 - h)) mod u2);
     t0   := upp1^2 - upp0;
     vpp1 := -yn1 - s0 + t0 + t0;
-    vpp0 := -v0 - s0*u0 + upp0*(upp1 + upp1);
+    vpp0 := -v1_0 - s0*u1_0 + upp0*(upp1 + upp1);
 
     if ADD_DEBUG then "ADD18"; end if;
     return 1,upp1,upp0,vpp1,vpp0,0;
@@ -530,42 +530,42 @@ end function;
 
 ///////////////////////////////////////////////////////////////////////////////
 // Deg1ADDDWN():         
-// Input:  u0,v0: Mumford coordinates for divisor D=<x + u0,v0,1> in reduced
+// Input: u1_0,v1_0: Mumford coordinates for divisor D=<x + u1_0,v1_0,1> in reduced
 //                basis.
-//       up0,vp0: Mumford coordinates for divisor Dp=<x + up0,vp0,1> in reduced
+//        u2_0,v2_0: Mumford coordinates for divisor Dp=<x + u2_0,v2_0,1> in reduced
 //                basis.
-//           ccs: Table of curve constants and precomputations, see 
+//              ccs: Table of curve constants and precomputations, see 
 //                Precompuation in arb_splitG2_UTL.mag
 //      
 // Output: Mumford coordinates upp1,upp0,vpp1,vpp0 and balance weight npp for 
 //         for reduceed and balanced Dpp ~ D + Dp.               
 // Description: Explicit computation for adding two degree 1 divisors.                 
 ///////////////////////////////////////////////////////////////////////////////
-Deg1ADDDWN:= function(u0,v0,up0,vp0,ccs)
+Deg1ADDDWN:= function(u1_0,v1_0,u2_0,v2_0,ccs)
     /* //startIGNORE
     //Poly Dev Testing
-    FF:=Parent(u0);
+    FF:=Parent(u1_0);
     R<x>:=PolynomialRing(FF);
     f := R!ccs[1][1];
     h := R!ccs[1][2];
     V := R!ccs[1][3];
-    u := x + u0;
-    v := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!v0;
-    up := x + up0;
-    vp := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!vp0;
-    Q := quo<R | up>;
+    u1 := x + u1_0;
+    v1 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!v1_0;
+    u2 := x + u2_0;
+    v2 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + R!v2_0;
+    Q := quo<R | u2>;
     
     //Formulation
-    d := u mod up;
+    d := u1 mod u2;
     if IsZero(d) then
         return 0,0,1,Coeff(V,1),Coeff(V,0),2;
     end if;
-    v := -V-h - (-V-h - v) mod u;
-    s := R!(Q!d^-1)*(vp - v) mod up;
-    k := ExactQuotient(f-v*(v + h),u);
-    upp := ExactQuotient(-s*(u*s + 2*v + h) + k, up); //M1:=ExactQuotient(u1*s-v2+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u:=-s*M1-M2;
+    v1 := -V-h - (-V-h - v1) mod u1;
+    s := R!(Q!d^-1)*(v2 - v1) mod u2;
+    k := ExactQuotient(f-v1*(v1 + h),u1);
+    upp := ExactQuotient(-s*(u1*s + 2*v1 + h) + k, u2); //M1:=ExactQuotient(u1*s-v2+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u1:=-s*M1-M2;
     upp := upp/LeadingCoefficient(upp);
-    vpp := V - (V + u*s + v + h) mod upp;
+    vpp := V - (V + u1*s + v1 + h) mod upp;
 
 
     return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),0;
@@ -577,25 +577,25 @@ Deg1ADDDWN:= function(u0,v0,up0,vp0,ccs)
     f4 := ccs[1][1][5];
 
     //d := u1 mod u2;
-    d := u0 - up0;
+    d := u1_0 - u2_0;
     if IsZero(d) then
         
         if ADD_DEBUG then "ADD19"; end if;
         return 0,0,1,yn1,yn0,2;
     end if;//d
 
-    //vt := -V - h + ((V + h + v) mod u);
-    t0 := u0^2;
-    vh0 := -v0 - u0*(f4 + t0 + t0);
+    //vt := -V - h + ((V + h + v1) mod u1);
+    t0 := u1_0^2;
+    vh0 := -v1_0 - u1_0*(f4 + t0 + t0);
 
-    //sp := (vp - vt) mod up;
-    t1 := up0^2;
-    sp0 := vp0 + vh0 + up0*(f4 + t1 + t1);
+    //sp := (v2 - vt) mod u2;
+    t1 := u2_0^2;
+    sp0 := v2_0 + vh0 + u2_0*(f4 + t1 + t1);
 
-    //k := ExactQuotient(f - v*h - v^2, u);
+    //k := ExactQuotient(f - v1*h - v1^2, u1);
     //z := k/c3;
     z0  := vh0 - yn0;
-    //z1 := d8 - z0*u0;
+    //z1 := d8 - z0*u1_0;
        
     if IsZero(sp0) then  
         if IsZero(z0) then
@@ -604,11 +604,11 @@ Deg1ADDDWN:= function(u0,v0,up0,vp0,ccs)
             return 0,0,1,yn1,yn0,0;
         end if;//z0
 
-        //upp := ExactQuotient(-k, up);
+        //upp := ExactQuotient(-k, u2);
         //upp  := upp/LeadingCoefficient(upp);
         w1   := z0^-1;
-        upp0 := w1*d8 - u0 - up0;
-        //vp  := V - ((V - (-s*u1 - vt - h)) mod up);
+        upp0 := w1*d8 - u1_0 - u2_0;
+        //v2  := V - ((V - (-s*u1 - vt - h)) mod u2);
         //vpp0 := vh0;
 
         if ADD_DEBUG then "ADD21"; end if;
@@ -621,14 +621,14 @@ Deg1ADDDWN:= function(u0,v0,up0,vp0,ccs)
     s0 := w0*sp0^2; 
 
     //upp  := ExactQuotient(s*(u1*s + 2*vt + h) - k, u2);
-    //up  := upp/LeadingCoefficient(upp);
+    //u2  := upp/LeadingCoefficient(upp);
     t0 := z0*w1;
-    upp1 := -t0 - up0;
-    upp0 := -yn1 + s0/2 - w1*d8 + t0*u0 - up0*upp1;
+    upp1 := -t0 - u2_0;
+    upp0 := -yn1 + s0/2 - w1*d8 + t0*u1_0 - u2_0*upp1;
 
-    //vp  := V - ((V - (-s*u1 - vt - h)) mod up);
+    //v2  := V - ((V - (-s*u1 - vt - h)) mod u2);
     vpp1 := yn1 - s0;
-    vpp0 := vh0 - s0*u0;
+    vpp0 := vh0 - s0*u1_0;
     
     if ADD_DEBUG then "ADD22"; end if;
     return 1,upp1,upp0,vpp1,vpp0,0;
@@ -637,10 +637,10 @@ end function;
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// Deg12ADDUP():         
-// Input:     u0,v0: Mumford coordinates for divisor D=<x + u0,v0,1> in 
+// Deg21ADDUP():         
+// Input: u1_0,u1_1,v1_0,v1_1: Mumford coordinates for divisor D=<x + u1_0,v1_0,0> in 
 //                     reduced basis.
-//  up0,up1,vp0,vp1: Mumford coordinates for divisor Dp=<x + up0,vp0,0> in 
+//                  u2_0,v2_0: Mumford coordinates for divisor Dp=<x + u2_0,v2_0,1> in 
 //                     reduced basis.
 //           ccs: Table of curve constants and precomputations, see 
 //                Precompuation in arb_splitG2_UTL.mag
@@ -649,43 +649,43 @@ end function;
 //         for reduceed and balanced Dpp ~ D + Dp.               
 // Description: Explicit computation for adding a degree 1 and degree 2 divisor.                 
 ///////////////////////////////////////////////////////////////////////////////
-Deg12ADDUP:= function(u0,v0,up1,up0,vp1,vp0,ccs)
+Deg21ADDUP:= function(u1_1,u1_0,v1_1,v1_0,u2_0,v2_0,ccs)
     /* //startIGNORE
     //Poly Dev Testing
-    FF:=Parent(u0);
+    FF:=Parent(u2_0);
     R<x>:=PolynomialRing(FF);
     f := R!ccs[1][1];
     h := R!ccs[1][2];
     V := R!ccs[1][3];
-    u := x + u0;
-    v := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + v0;
-    up := x^2 + up1*x + up0;
-    vp := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + vp1*x + vp0;
-    Q := quo<R | u>;
+    u2 := x + u2_0;
+    v2 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + v2_0;
+    u1 := x^2 + u1_1*x + u1_0;
+    v1 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + v1_1*x + v1_0;
+    Q := quo<R | u2>;
     
     //Formulation
-    d := up mod u;
+    d := u1 mod u2;
     if IsZero(d) then
-        dw := (v + vp + h) mod u; 
+        dw := (v2 + v1 + h) mod u2; 
         if IsZero(dw) then
-            upp := ExactQuotient(up,u);
-            vpp  := V - (V - vp) mod upp;
+            upp := ExactQuotient(u1,u2);
+            vpp  := V - (V - v1) mod upp;
             return 0,1,Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),0;
         end if;
-        k := ExactQuotient(f - vp*(vp + h),up);
-        s  := R!(Q!dw^-1)*k mod u;
-        //M1 := ExactQuotient(up*s-v+vp,u); M2:=ExactQuotient(s*(v+vp+h)-k,u); u:=-s*M1-M2;
-        upp  := ExactQuotient(-s*(s*up + 2*vp + h) + k, u);
+        k := ExactQuotient(f - v1*(v1 + h),u1);
+        s  := R!(Q!dw^-1)*k mod u2;
+        //M1 := ExactQuotient(u1*s-v2+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u2:=-s*M1-M2;
+        upp  := ExactQuotient(-s*(s*u1 + 2*v1 + h) + k, u2);
         upp  := upp/LeadingCoefficient(upp);
-        vpp  := V - (V + s*up + vp + h) mod upp;
+        vpp  := V - (V + s*u1 + v1 + h) mod upp;
         return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),2-Degree(upp);
     end if;
-    k := ExactQuotient(f - vp*(vp + h),up);
-    s := R!(Q!d^-1)*(v - vp) mod u;
-    //M1 := ExactQuotient(up*s-v+vp,u); M2:=ExactQuotient(s*(v+vp+h)-k,u); u:=-s*M1-M2;
-    upp  := ExactQuotient(-s*(s*up + 2*vp + h) + k, u);
+    k := ExactQuotient(f - v1*(v1 + h),u1);
+    s := R!(Q!d^-1)*(v2 - v1) mod u2;
+    //M1 := ExactQuotient(u1*s-v2+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u2:=-s*M1-M2;
+    upp  := ExactQuotient(-s*(s*u1 + 2*v1 + h) + k, u2);
     upp  := upp/LeadingCoefficient(upp);
-    vpp  := V - (V + s*up + vp + h) mod upp;
+    vpp  := V - (V + s*u1 + v1 + h) mod upp;
 
     return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),2-Degree(upp);
     */ //endIGNORE
@@ -694,32 +694,32 @@ Deg12ADDUP:= function(u0,v0,up1,up0,vp1,vp0,ccs)
     yn0:= ccs[1][3][1]; 
     yn1:= ccs[1][3][2];      
     
-    //d := up mod u;
-    t0 := u0*up1;
-    t1 := u0^2;
-    d  := up0 - t0 + t1;
+    //d := u1 mod u2;
+    t0 := u2_0*u1_1;
+    t1 := u2_0^2;
+    d  := u1_0 - t0 + t1;
     if IsZero(d) then
-        //dw := (v + vp + h) mod u;
-        dw := v0 + vp0 - u0*(vp1 + yn1 - t1 - t1);
+        //dw := (v2 + v1 + h) mod u2;
+        dw := v2_0 + v1_0 - u2_0*(v1_1 + yn1 - t1 - t1);
         if IsZero(dw) then
-            //upp := ExactQuotient(up,u);
-            upp0 := up1 - u0;
-            //vpp  := V - (V - vp) mod upp;
-            vpp0 := vp0 + upp0*(yn1 - vp1);
+            //upp := ExactQuotient(u1,u2);
+            upp0 := u1_1 - u2_0;
+            //vpp  := V - (V - v1) mod upp;
+            vpp0 := v1_0 + upp0*(yn1 - v1_1);
 
             if ADD_DEBUG then "ADD23"; end if;
             return 0,1,upp0,yn1,vpp0,0;
         end if;//dw
 
-        //k := ExactQuotient(f - vp*(vp + h),up);
-        t2 := vp1 - yn1;
-        t3 := vp0 - yn0;
+        //k := ExactQuotient(f - v1*(v1 + h),u1);
+        t2 := v1_1 - yn1;
+        t3 := v1_0 - yn0;
         k2 := t2 + t2;
-        k1 := t3 + t3 - up1*k2;
-        k0 := f2 - vp1^2 - up0*k2 - up1*k1;
+        k1 := t3 + t3 - u1_1*k2;
+        k0 := f2 - v1_1^2 - u1_0*k2 - u1_1*k1;
 
-        //s  := R!(Q!dw^-1)*k mod u;
-        sp0 := k0 - u0*(k1 - u0*k2);
+        //s  := R!(Q!dw^-1)*k mod u2;
+        sp0 := k0 - u2_0*(k1 - u2_0*k2);
 
         if IsZero(sp0) then
             if IsZero(t2) then
@@ -728,14 +728,14 @@ Deg12ADDUP:= function(u0,v0,up1,up0,vp1,vp0,ccs)
                 return 0,0,1,yn1,yn0,2;
             end if;//t2
 
-            //upp  := ExactQuotient(k, u);
+            //upp  := ExactQuotient(k, u2);
             //upp  := upp/LeadingCoefficient(upp);
             w2 := t2^-1;
-            upp0 := w2*t3 - up1 - u0;
+            upp0 := w2*t3 - u1_1 - u2_0;
             
-            //vpp  := V - (V + vp + h) mod upp;
+            //vpp  := V - (V + v1 + h) mod upp;
             t0 := upp0^2;
-            vpp0 := upp0*(vp1 + yn1 - t0 - t0) - vp0;
+            vpp0 := upp0*(v1_1 + yn1 - t0 - t0) - v1_0;
 
             if ADD_DEBUG then "ADD25"; end if;
             return 0,1,upp0,yn1,vpp0,1;
@@ -747,41 +747,41 @@ Deg12ADDUP:= function(u0,v0,up1,up0,vp1,vp0,ccs)
         w4 := dw^2*w2;       //1/s
         s0 := w3*sp0;
 
-        //M1 := ExactQuotient(up*s-v+vp,u); M2:=ExactQuotient(s*(v+vp+h)-k,u); u:=-s*M1-M2;
-        //upp  := ExactQuotient(-s*(s*up + 2*vp + h) + k, u);
+        //M1 := ExactQuotient(u1*s-v2+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u2:=-s*M1-M2;
+        //upp  := ExactQuotient(-s*(s*u1 + 2*v1 + h) + k, u2);
         //upp  := upp/LeadingCoefficient(upp);
-        vh1 := s0*up1 + vp1;
-        upp1 := w4*t2 - s0/2 - u0;
-        upp0 := w4*(vp0 - yn0 - t2*up1) - (vh1 + vp1)/2 - u0*upp1;
+        vh1 := s0*u1_1 + v1_1;
+        upp1 := w4*t2 - s0/2 - u2_0;
+        upp0 := w4*(v1_0 - yn0 - t2*u1_1) - (vh1 + v1_1)/2 - u2_0*upp1;
 
-        //vpp  := V - (V + s*up + vp + h) mod upp;
+        //vpp  := V - (V + s*u1 + v1 + h) mod upp;
         t1   := s0 + upp1 + upp1;
         vpp1 := t1*upp1 - upp0 - upp0 - vh1;
-        vpp0 := upp0*t1 - s0*up0 - vp0;
+        vpp0 := upp0*t1 - s0*u1_0 - v1_0;
         
         if ADD_DEBUG then "ADD26"; end if;
         return 1,upp1,upp0,vpp1,vpp0,0;
     end if;//d
         
-    //k := ExactQuotient(f - vp*(h + vp), up);
+    //k := ExactQuotient(f - v1*(h + v1), u1);
     //z := k/c3;
-    z0 := vp1 - yn1;
-    //z1 := vp0 - yn0 - z0*up1;
+    z0 := v1_1 - yn1;
+    //z1 := v1_0 - yn0 - z0*u1_1;
 
-    //sp0 := (v - vp) mod u; 
-    sp0 := v0 - vp0 + z0*u0;
+    //sp0 := (v2 - v1) mod u2; 
+    sp0 := v2_0 - v1_0 + z0*u2_0;
 
     if IsZero(sp0) then           
-        if IsZero(z0) then //vp1 == y1, so (f - h*vn - vn^2) is deg 2
+        if IsZero(z0) then //v1_1 == y1, so (f - h*vn - vn^2) is deg 2
 
             if ADD_DEBUG then "ADD27"; end if;
             return 0,0,1,yn1,yn0,2;
         end if;//z0
 
         w2   := z0^-1;
-        upp0 := w2*(vp0 - yn0) - up1 - u0;
+        upp0 := w2*(v1_0 - yn0) - u1_1 - u2_0;
         t0 := upp0^2;
-        vpp0 := upp0*(vp1 + yn1 - t0 - t0) - vp0;
+        vpp0 := upp0*(v1_1 + yn1 - t0 - t0) - v1_0;
 
         if ADD_DEBUG then "ADD28"; end if;
         return 0, 1, upp0, yn1, vpp0, 1;
@@ -793,16 +793,16 @@ Deg12ADDUP:= function(u0,v0,up1,up0,vp1,vp0,ccs)
     w4 := d^2*w2;       //1/s
     s0 := w3*sp0;
 
-    //uppp  := ExactQuotient(s*(-s*up - 2*vp - h) - k, u);
+    //uppp  := ExactQuotient(s*(-s*u1 - 2*v1 - h) - k, u2);
     //upp := uppp/(s*c3);
-    vh1 := s0*up1 + vp1;
-    upp1 := w4*z0 - s0/2 - u0;
-    upp0 := w4*(vp0 - yn0 - z0*up1) - (vh1 + vp1)/2 - u0*upp1;
+    vh1 := s0*u1_1 + v1_1;
+    upp1 := w4*z0 - s0/2 - u2_0;
+    upp0 := w4*(v1_0 - yn0 - z0*u1_1) - (vh1 + v1_1)/2 - u2_0*upp1;
 
-    //vpp := Vpl - (s*up + vp + h + Vpl) mod upp;
+    //vpp := Vpl - (s*u1 + v1 + h + Vpl) mod upp;
     t1   := s0 + upp1 + upp1;
     vpp1 := t1*upp1 - upp0 - upp0 - vh1;
-    vpp0 := upp0*t1 - s0*up0 - vp0;
+    vpp0 := upp0*t1 - s0*u1_0 - v1_0;
 
     if ADD_DEBUG then "ADD29"; end if;
     return 1, upp1, upp0, vpp1, vpp0, 0;  
@@ -810,10 +810,10 @@ end function;
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// Deg12ADD():         
-// Input:     u0,v0: Mumford coordinates for divisor D=<x + u0,v0,0> in 
+// Deg21ADD():         
+// Input: u1_0,u1_1,v1_0,v1_1: Mumford coordinates for divisor D=<x + u1_0,v1_0,0> in 
 //                     reduced basis.
-//  up0,up1,vp0,vp1: Mumford coordinates for divisor Dp=<x + up0,vp0,0> in 
+//                  u2_0,v2_0: Mumford coordinates for divisor Dp=<x + u2_0,v2_0,0> in 
 //                     reduced basis.
 //           ccs: Table of curve constants and precomputations, see 
 //                Precompuation in arb_splitG2_UTL.mag
@@ -822,44 +822,44 @@ end function;
 //         for reduceed and balanced Dpp ~ D + Dp.               
 // Description: Explicit computation for adding a degree 1 and degree 2 divisor.                 
 ///////////////////////////////////////////////////////////////////////////////
-Deg12ADD:= function(u0,v0,up1,up0,vp1,vp0,ccs)
+Deg21ADD:= function(u1_1,u1_0,v1_1,v1_0,u2_0,v2_0,ccs)
     /* //startIGNORE
     //Poly Dev Testing
-    FF:=Parent(u0);
+    FF:=Parent(u2_0);
     R<x>:=PolynomialRing(FF);
     f := R!ccs[1][1];
     h := R!ccs[1][2];
     V := R!ccs[1][3];
-    u := x + u0;
-    v := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + v0;
-    up := x^2 + up1*x + up0;
-    vp := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + vp1*x + vp0;
-    Q := quo<R | u>;
+    u2 := x + u2_0;
+    v2 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + Coeff(V,1)*x + v2_0;
+    u1 := x^2 + u1_1*x + u1_0;
+    v1 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + v1_1*x + v1_0;
+    Q := quo<R | u2>;
     
     //Formulation
-    vp := -V-h - ((-V-h -vp) mod up);
-    d := up mod u;
+    v1 := -V-h - ((-V-h -v1) mod u1);
+    d := u1 mod u2;
     if IsZero(d) then
-        dw := (v + vp + h) mod u; 
+        dw := (v2 + v1 + h) mod u2; 
         if IsZero(dw) then
-            upp := ExactQuotient(up,u);
-            vpp  := V - (V - vp) mod upp;
+            upp := ExactQuotient(u1,u2);
+            vpp  := V - (V - v1) mod upp;
             return 0,1,Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),1;
         end if;
-        k := ExactQuotient(f - vp*(vp + h),up);
-        s  := R!(Q!dw^-1)*k mod u;
-        //M1 := ExactQuotient(up*s-v+vp,u); M2:=ExactQuotient(s*(v+vp+h)-k,u); u:=-s*M1-M2;
-        upp  := ExactQuotient(-s*(s*up + 2*vp + h) + k, u);
+        k := ExactQuotient(f - v1*(v1 + h),u1);
+        s  := R!(Q!dw^-1)*k mod u2;
+        //M1 := ExactQuotient(u1*s-v2+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u2:=-s*M1-M2;
+        upp  := ExactQuotient(-s*(s*u1 + 2*v1 + h) + k, u2);
         upp  := upp/LeadingCoefficient(upp);
-        vpp  := V - (V + s*up + vp + h) mod upp;
+        vpp  := V - (V + s*u1 + v1 + h) mod upp;
         return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),0;
     end if;
-    k := ExactQuotient(f - vp*(vp + h),up);
-    s := R!(Q!d^-1)*(v - vp) mod u;
-    //M1 := ExactQuotient(up*s-v+vp,u); M2:=ExactQuotient(s*(v+vp+h)-k,u); u:=-s*M1-M2;
-    upp  := ExactQuotient(-s*(s*up + 2*vp + h) + k, u);
+    k := ExactQuotient(f - v1*(v1 + h),u1);
+    s := R!(Q!d^-1)*(v2 - v1) mod u2;
+    //M1 := ExactQuotient(u1*s-v2+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u2:=-s*M1-M2;
+    upp  := ExactQuotient(-s*(s*u1 + 2*v1 + h) + k, u2);
     upp  := upp/LeadingCoefficient(upp);
-    vpp  := V - (V + s*up + vp + h) mod upp;
+    vpp  := V - (V + s*u1 + v1 + h) mod upp;
 
     return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),0;
     */ //endIGNORE
@@ -868,41 +868,41 @@ Deg12ADD:= function(u0,v0,up1,up0,vp1,vp0,ccs)
     yn1:= ccs[1][3][2];     
     f2:= ccs[1][1][3];  
 
-    //vp := -V-h - ((-V-h -vp) mod up);
-    t2 := up1 + up1;
-    vp1 := vp1 + up0 + up0 - t2*up1;
-    vp0 := vp0 - up0*t2;
+    //v1 := -V-h - ((-V-h -v1) mod u1);
+    t2 := u1_1 + u1_1;
+    v1_1 := v1_1 + u1_0 + u1_0 - t2*u1_1;
+    v1_0 := v1_0 - u1_0*t2;
 
-    //d := up mod u;
-    t0 := u0*up1;
-    t1 := u0^2;
-    d  := up0 - t0 + t1;
+    //d := u1 mod u2;
+    t0 := u2_0*u1_1;
+    t1 := u2_0^2;
+    d  := u1_0 - t0 + t1;
 
     if IsZero(d) then
-        //dw := (v + vp + h) mod u; 
-        dw := vp0 + v0 - u0*(yn1 + vp1);
+        //dw := (v2 + v1 + h) mod u2; 
+        dw := v1_0 + v2_0 - u2_0*(yn1 + v1_1);
         
         if IsZero(dw) then
-            //upp := ExactQuotient(up,u);
-            upp0 := up1 - u0;
-            //vpp  := V - (V - vp) mod upp;
+            //upp := ExactQuotient(u1,u2);
+            upp0 := u1_1 - u2_0;
+            //vpp  := V - (V - v1) mod upp;
             t0 :=  upp0^2;
-            vpp0 := vp0 + upp0*(yn1 - vp1 - t0 - t0);
+            vpp0 := v1_0 + upp0*(yn1 - v1_1 - t0 - t0);
 
             if ADD_DEBUG then "ADD30"; end if;
             return 0,1,upp0,yn1,vpp0,1; 
         end if;//dw
 
 
-        //k := ExactQuotient(f - vp*(vp + h),up);
-        t2 := -vp1 - yn1;
-        t3 := -vp0 - yn0;
+        //k := ExactQuotient(f - v1*(v1 + h),u1);
+        t2 := -v1_1 - yn1;
+        t3 := -v1_0 - yn0;
         k2 := t2 + t2;
-        k1 := t3 + t3 - up1*k2;
-        k0 := f2 - vp1^2 - up0*k2 - up1*k1;
+        k1 := t3 + t3 - u1_1*k2;
+        k0 := f2 - v1_1^2 - u1_0*k2 - u1_1*k1;
 
-        //s  := R!(Q!dw^-1)*k mod u;
-        sp0 := (k0 - u0*(k1 - u0*k2));
+        //s  := R!(Q!dw^-1)*k mod u2;
+        sp0 := (k0 - u2_0*(k1 - u2_0*k2));
         
         if IsZero(sp0) then
             if IsZero(t2) then
@@ -912,8 +912,8 @@ Deg12ADD:= function(u0,v0,up1,up0,vp1,vp0,ccs)
             end if;//t2
 
             w2   := t2^-1;
-            upp0 := w2*t3 - up1 - u0; 
-            vpp0 := -upp0*t2 - vp0;
+            upp0 := w2*t3 - u1_1 - u2_0; 
+            vpp0 := -upp0*t2 - v1_0;
 
             if ADD_DEBUG then "ADD32"; end if;              
             return 0, 1, upp0,yn1,vpp0,0;
@@ -925,27 +925,27 @@ Deg12ADD:= function(u0,v0,up1,up0,vp1,vp0,ccs)
         w4 := dw^2*w2;       //1/s
         s0 := w3*sp0;
 
-        //M1 := ExactQuotient(up*s-v+vp,u); M2:=ExactQuotient(s*(v+vp+h)-k,u); u:=-s*M1-M2;
-        //upp  := ExactQuotient(-s*(s*up + 2*vp + h) + k, u);
+        //M1 := ExactQuotient(u1*s-v2+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u2:=-s*M1-M2;
+        //upp  := ExactQuotient(-s*(s*u1 + 2*v1 + h) + k, u2);
         //upp  := upp/LeadingCoefficient(upp);
-        vh1  := s0*up1 + vp1;
-        upp1 := s0/2 - w4*t2 - u0;
-        upp0 := (vp1 + vh1)/2 + w4*(vp0 + yn0 + t2*up1) - u0*upp1;
+        vh1  := s0*u1_1 + v1_1;
+        upp1 := s0/2 - w4*t2 - u2_0;
+        upp0 := (v1_1 + vh1)/2 + w4*(v1_0 + yn0 + t2*u1_1) - u2_0*upp1;
 
-        //vpp  := V - (V + s*up + vp + h) mod upp;
+        //vpp  := V - (V + s*u1 + v1 + h) mod upp;
         vpp1 := upp1*s0 - vh1;
-        vpp0 := s0*(upp0 - up0) - vp0;
+        vpp0 := s0*(upp0 - u1_0) - v1_0;
 
         if ADD_DEBUG then "ADD33"; end if;
         return 1,upp1,upp0,vpp1,vpp0,0;
     end if;//d
 
     //z := k/c3;
-    z0 := -vp1 - yn1;
-    //z1 := vh0 - yn0 - z0*up1;
+    z0 := -v1_1 - yn1;
+    //z1 := vh0 - yn0 - z0*u1_1;
 
-    //sp0 := (v - vp) mod u;
-    sp0 := v0 - vp0 - u0*(yn1 - vp1 - t1 - t1);
+    //sp0 := (v2 - v1) mod u2;
+    sp0 := v2_0 - v1_0 - u2_0*(yn1 - v1_1 - t1 - t1);
     
     if IsZero(sp0) then     
         if IsZero(z0) then 
@@ -955,8 +955,8 @@ Deg12ADD:= function(u0,v0,up1,up0,vp1,vp0,ccs)
         end if;//z0
 
         w2   := z0^-1;
-        upp0 := -w2*(vp0 + yn0) - up1 - u0; 
-        vpp0 := -vp0 - upp0*z0;
+        upp0 := -w2*(v1_0 + yn0) - u1_1 - u2_0; 
+        vpp0 := -v1_0 - upp0*z0;
 
         if ADD_DEBUG then "ADD35"; end if;
         return 0, 1, upp0,yn1,vpp0,0;
@@ -968,15 +968,15 @@ Deg12ADD:= function(u0,v0,up1,up0,vp1,vp0,ccs)
     w4 := d^2*w2;       //1/s
     s0 := w3*sp0;
 
-    //u  := ExactQuotient(s*(-s*u1 - 2*v1 - h) + z, u2);
-    //u := u/LeadingCoefficient(u);
-    vh1  := s0*up1 + vp1;
-    upp1 := s0/2 - w4*z0 - u0;
-    upp0 := (vp1 + vh1)/2 + w4*(vp0 + yn0 + z0*up1) - u0*upp1;
+    //u2  := ExactQuotient(s*(-s*u1 - 2*v1 - h) + z, u2);
+    //u2 := u2/LeadingCoefficient(u2);
+    vh1  := s0*u1_1 + v1_1;
+    upp1 := s0/2 - w4*z0 - u2_0;
+    upp0 := (v1_1 + vh1)/2 + w4*(v1_0 + yn0 + z0*u1_1) - u2_0*upp1;
 
-    //v := V + (-u1*s - v1 - h - V) mod u;
+    //v2 := V + (-u1*s - v1 - h - V) mod u2;
     vpp1 := upp1*s0 - vh1;
-    vpp0 := s0*(upp0 - up0) - vp0;
+    vpp0 := s0*(upp0 - u1_0) - v1_0;
 
     if ADD_DEBUG then "ADD36"; end if; 
     return 1, upp1, upp0, vpp1, vpp0, 0;
@@ -985,9 +985,9 @@ end function;
 
 ///////////////////////////////////////////////////////////////////////////////
 // Deg2ADD():         
-// Input:     u0,v0: Mumford coordinates for divisor D=<x + u0,v0,0> in 
+// Input:    u1_0,v1_0: Mumford coordinates for divisor D=<x + u1_0,v1_0,0> in 
 //                   reduced basis.
-//  up0,up1,vp0,vp1: Mumford coordinates for divisor Dp=<x + up0,vp0,0> in 
+// u2_0,u2_1,v2_0,v2_1: Mumford coordinates for divisor Dp=<x + u2_0,v2_0,0> in 
 //                   reduced basis.
 //           ccs: Table of curve constants and precomputations, see 
 //                Precompuation in arb_splitG2_UTL.mag
@@ -996,67 +996,67 @@ end function;
 //         for reduceed and balanced Dpp ~ D + Dp.               
 // Description: Explicit computation for adding a degree 2 and degree 2 divisor.                 
 ///////////////////////////////////////////////////////////////////////////////
-Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
+Deg2ADD:= function(u1_1,u1_0,v1_1,v1_0,u2_1,u2_0,v2_1,v2_0,ccs)
     /* //startIGNORE
     //Poly Dev Testing
-    FF:=Parent(u0);
+    FF:=Parent(u1_0);
     R<x>:=PolynomialRing(FF);
     f := R!ccs[1][1];
     h := R!ccs[1][2];
     V := R!ccs[1][3];
-    u := x^2 + u1*x + u0;
-    v := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + v1*x + v0;
-    up := x^2 + up1*x + up0;
-    vp := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + vp1*x + vp0;
-    Q := quo<R | up>;
+    u1 := x^2 + u1_1*x + u1_0;
+    v1 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + v1_1*x + v1_0;
+    u2 := x^2 + u2_1*x + u2_0;
+    v2 := Coeff(V,3)*x^3 + Coeff(V,2)*x^2 + v2_1*x + v2_0;
+    Q := quo<R | u2>;
     
     //Formulation
-    d := Resultant(u,up); // computed with 2x2 system
+    d := Resultant(u1,u2); // computed with 2x2 system
     if IsZero(d) then
-        dw1 := u mod up; // = (a1^-1)*S for S,a1,b1 = XGCD(u,up);
-        if IsZero(dw1) then //u = up
-            dw2 := (vp+v+h) mod u;// = (b2^-1)*S for S,a2,b2 = XGCD(u,v + vp + h);
-            if IsZero(dw2) then //vp = -v-h
+        dw1 := u1 mod u2; // = (a1^-1)*S for S,a1,b1 = XGCD(u1,u2);
+        if IsZero(dw1) then //u1 = u2
+            dw2 := (v2+v1+h) mod u1;// = (b2^-1)*S for S,a2,b2 = XGCD(u1,v1 + v2 + h);
+            if IsZero(dw2) then //v2 = -v1-h
                 return 0,0,1,Coeff(V,1),Coeff(V,0),1;
             end if;
-            k := ExactQuotient(f - v*(v + h),u);
+            k := ExactQuotient(f - v1*(v1 + h),u1);
             b2 := LeadingCoefficient(dw2)^-1;
-            u := ExactQuotient(u,dw2*b2);
-            s := b2*k mod u;
-            upp := u^2;
-            vpp := V - (V - v - u*s) mod upp;
+            u1 := ExactQuotient(u1,dw2*b2);
+            s := b2*k mod u1;
+            upp := u1^2;
+            vpp := V - (V - v1 - u1*s) mod upp;
             return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),0;
         end if;
         
         a1 := LeadingCoefficient(dw1)^-1;
         S1 := dw1*a1;
         
-        dw3 := (vp+v+h) mod S1;// = (b2^-1)*S for S,a2,b2 = XGCD(S1,v + vp + h);
+        dw3 := (v2+v1+h) mod S1;// = (b2^-1)*S for S,a2,b2 = XGCD(S1,v1 + v2 + h);
         if IsZero(dw3) then
-            //S,a2,b2 := XGCD(S1,vp+v + h);
+            //S,a2,b2 := XGCD(S1,v2+v1 + h);
             //S1 = S, a2 = 1, b2 = 0;
-            u := ExactQuotient(u,S1);
-            up := ExactQuotient(up,S1);
-            s  := a1*(vp - v) mod up;
-            upp := u*up;
-            vpp := V - (V - v - u*s) mod upp;
+            u1 := ExactQuotient(u1,S1);
+            u2 := ExactQuotient(u2,S1);
+            s  := a1*(v2 - v1) mod u2;
+            upp := u1*u2;
+            vpp := V - (V - v1 - u1*s) mod upp;
             return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),2 - Degree(upp);
         end if;
     
-        k := ExactQuotient(f - v*(v + h),u);
-        //S,a2,b2 := XGCD(S1,vp+v + h);
+        k := ExactQuotient(f - v1*(v1 + h),u1);
+        //S,a2,b2 := XGCD(S1,v2+v1 + h);
         //S := 1;
         b2 :=FF!dw3^-1;
-        t := (1 - b2*(v + vp + h)) mod up;
+        t := (1 - b2*(v1 + v2 + h)) mod u2;
         a2 := ExactQuotient(t,S1);
-        s  := (a2*a1*(vp - v) + b2*k) mod up;    
+        s  := (a2*a1*(v2 - v1) + b2*k) mod u2;    
      
 
-        //M1 := ExactQuotient(u*s-v+v,up); M2:=ExactQuotient(s*(vp+v+h)-k,up); u:=-s*M1-M2;
-        upp  := ExactQuotient(-s*(s*u + 2*v + h) + k, up);
+        //M1 := ExactQuotient(u1*s-v1+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u1:=-s*M1-M2;
+        upp  := ExactQuotient(-s*(s*u1 + 2*v1 + h) + k, u2);
         upp   := upp/LeadingCoefficient(upp);
-        vpp   := V - (V + s*u + v + h) mod upp;
-        if Degree(s) eq 1 and Degree(s*u + 2*v + h) lt 3 then
+        vpp   := V - (V + s*u1 + v1 + h) mod upp;
+        if Degree(s) eq 1 and Degree(s*u1 + 2*v1 + h) lt 3 then
             npp := 0;
         else
             npp := 2 - Degree(upp);
@@ -1065,13 +1065,13 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
         return Coeff(upp,2),Coeff(upp,1),Coeff(upp,0),Coeff(vpp,1),Coeff(vpp,0),npp;
     end if;
     
-    s := R!(Q!u^-1)*(vp-v) mod up;  //Using 2x2 system
-    k := ExactQuotient(f - v*(v + h),u);
-    //M1 := ExactQuotient(u*s-v+v,up); M2:=ExactQuotient(s*(vp+v+h)-k,up); u:=-s*M1-M2;
-    upp  := ExactQuotient(-s*(s*u + 2*v + h) + k, up);
+    s := R!(Q!u1^-1)*(v2-v1) mod u2;  //Using 2x2 system
+    k := ExactQuotient(f - v1*(v1 + h),u1);
+    //M1 := ExactQuotient(u1*s-v1+v1,u2); M2:=ExactQuotient(s*(v2+v1+h)-k,u2); u1:=-s*M1-M2;
+    upp  := ExactQuotient(-s*(s*u1 + 2*v1 + h) + k, u2);
     upp   := upp/LeadingCoefficient(upp);
-    vpp   := V - (V + s*u + v + h) mod upp;
-    if Degree(s) eq 1 and Degree(s*u + 2*v + h) lt 3 then
+    vpp   := V - (V + s*u1 + v1 + h) mod upp;
+    if Degree(s) eq 1 and Degree(s*u1 + 2*v1 + h) lt 3 then
         npp := 0;
     else
         npp := 2 - Degree(upp);
@@ -1086,51 +1086,51 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
     f2:= ccs[1][1][3];
 
     
-    //d := Resultant(u,up); // computed with 2x2 system
-    m3 := up1 - u1;
-    m4 := u0 - up0;
-    m1 := m4 + up1*m3;
-    m2 := -up0*m3;
+    //d := Resultant(u1,u2); // computed with 2x2 system
+    m3 := u2_1 - u1_1;
+    m4 := u1_0 - u2_0;
+    m1 := m4 + u2_1*m3;
+    m2 := -u2_0*m3;
     d  := m1*m4 - m2*m3;
 
     //Test for special case
     if IsZero(d) then
-        //dw1 := u mod up; // = (a1^-1)*S for S,a1,b1 = XGCD(u,up); //dw1 := -m3x + m4;
-        if IsZero(m3) then //u = up
-            //dw2 := (vp+v+h) mod u;// = (b2^-1)*S for S,a2,b2 = XGCD(u,v + vp + h);
-            t0 := u1 + u1;
-            dw21:= vp1 + v1 + u0 + u0 - u1*t0;
-            dw20:= vp0 + v0 - u0*t0;
+        //dw1 := u1 mod u2; // = (a1^-1)*S for S,a1,b1 = XGCD(u1,u2); //dw1 := -m3x + m4;
+        if IsZero(m3) then //u1 = u2
+            //dw2 := (v2+v1+h) mod u1;// = (b2^-1)*S for S,a2,b2 = XGCD(u1,v1 + v2 + h);
+            t0 := u1_1 + u1_1;
+            dw21:= v2_1 + v1_1 + u1_0 + u1_0 - u1_1*t0;
+            dw20:= v2_0 + v1_0 - u1_0*t0;
 
-            if IsZero(dw20) and IsZero(dw21) then //vp = -v-h
+            if IsZero(dw20) and IsZero(dw21) then //v2 = -v1-h
                 
                 if ADD_DEBUG then "ADD37"; end if;
                 return 0,0,1,yn1,yn0,1;
             end if;//dw20dw21
 
-            //k := ExactQuotient(f - v*(v + h),u);
-            t2 := v1 - yn1;
-            t3 := v0 - yn0;
+            //k := ExactQuotient(f - v1*(v1 + h),u1);
+            t2 := v1_1 - yn1;
+            t3 := v1_0 - yn0;
             k2 := t2 + t2;
-            k1 := t3 + t3 - u1*k2;
-            k0 := f2 - v1^2 - u0*k2 - u1*k1;
+            k1 := t3 + t3 - u1_1*k2;
+            k0 := f2 - v1_1^2 - u1_0*k2 - u1_1*k1;
 
             //b2 := LeadingCoefficient(dw2)^-1;
             b2 := dw21^-1;
 
-            //u := ExactQuotient(u,dw2*b2);
-            u0 := u1 - dw20*b2;
+            //u1 := ExactQuotient(u1,dw2*b2);
+            u1_0 := u1_1 - dw20*b2;
 
-            //s := b2*k mod u;
-            s0 := b2*(k0 - u0*(k1 - u0*k2));
+            //s := b2*k mod u1;
+            s0 := b2*(k0 - u1_0*(k1 - u1_0*k2));
 
-            //upp := u^2;
-            upp1 := u0 + u0;
-            upp0 := u0^2;
+            //upp := u1^2;
+            upp1 := u1_0 + u1_0;
+            upp0 := u1_0^2;
 
-            //vpp := V - (V - v - u*s) mod upp;
-            vpp1 := s0 + v1;
-            vpp0 := v0 + u0*s0;
+            //vpp := V - (V - v1 - u1*s) mod upp;
+            vpp1 := s0 + v1_1;
+            vpp0 := v1_0 + u1_0*s0;
 
             if ADD_DEBUG then "ADD38"; end if;
             return 1,upp1,upp0,vpp1,vpp0,0;
@@ -1138,16 +1138,16 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
 
         //a1 := LeadingCoefficient(dw1)^-1; //a1 := (-m3)^-1;
         //S1 := dw1*a1;//S10 := m4*a1;//S1 := x + S10;
-        //dw3 := (vp+v+h) mod S1;// = (b2^-1)*S for S,a2,b2 = XGCD(S1,v + vp + h);
+        //dw3 := (v2+v1+h) mod S1;// = (b2^-1)*S for S,a2,b2 = XGCD(S1,v1 + v2 + h);
 
         M2 := m3^2;
         M3 := -m3*M2;
         t0 := m4^2;
-        t1 := vp1 + v1;
-        dw3 := M3*(vp0 + v0) - m4*(M2*t1 - t0 - t0);
+        t1 := v2_1 + v1_1;
+        dw3 := M3*(v2_0 + v1_0) - m4*(M2*t1 - t0 - t0);
 
         if IsZero(dw3) then
-            //S,a2,b2 := XGCD(S1,vp+v + h);
+            //S,a2,b2 := XGCD(S1,v2+v1 + h);
             //S1 = S, a2 = 1, b2 = 0;
 
             //a1 := LeadingCoefficient(dw1)^-1;
@@ -1155,44 +1155,44 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
             a1 := -m3^-1;
             S1 := m4*a1;
 
-            //u := ExactQuotient(u,S1);
-            //up := ExactQuotient(up,S1);
-            u0 := u1 - S1;             
-            up0 := up1 - S1;
+            //u1 := ExactQuotient(u1,S1);
+            //u2 := ExactQuotient(u2,S1);
+            u1_0 := u1_1 - S1;             
+            u2_0 := u2_1 - S1;
 
-            //s  := a1*(vp - v) mod up;
-            s0 := a1*(vp0 - v0 - up0*(vp1 - v1));
+            //s  := a1*(v2 - v1) mod u2;
+            s0 := a1*(v2_0 - v1_0 - u2_0*(v2_1 - v1_1));
 
-            //upp := u*up;
-            upp1 := u0 + up0;
-            upp0 := u0*up0;
+            //upp := u1*u2;
+            upp1 := u1_0 + u2_0;
+            upp0 := u1_0*u2_0;
 
-            //vpp := V - (V - v - u*s) mod upp;
-            vpp1 := v1 + s0;
-            vpp0 := v0 + s0*u0;
+            //vpp := V - (V - v1 - u1*s) mod upp;
+            vpp1 := v1_1 + s0;
+            vpp0 := v1_0 + s0*u1_0;
 
             if ADD_DEBUG then "ADD39"; end if;
             return 1,upp1,upp0,vpp1,vpp0,0;
         end if;//dw3
 
-        //k := ExactQuotient(f - v*(v + h),u);
-        t2 := v1 - yn1;
-        t3 := v0 - yn0;
+        //k := ExactQuotient(f - v1*(v1 + h),u1);
+        t2 := v1_1 - yn1;
+        t3 := v1_0 - yn0;
         k2 := t2 + t2;
-        k1 := t3 + t3 - u1*k2;
-        k0 := f2 - v1^2 - u0*k2 - u1*k1;
+        k1 := t3 + t3 - u1_1*k2;
+        k0 := f2 - v1_1^2 - u1_0*k2 - u1_1*k1;
 
-        //S,a2,b2 := XGCD(S1,vp+v + h);S := 1;
-        //T := (1 - b2*(v + vp + h)) mod up;
+        //S,a2,b2 := XGCD(S1,v2+v1 + h);S := 1;
+        //T := (1 - b2*(v1 + v2 + h)) mod u2;
         //a2 := ExactQuotient(T,S1);
         //a12 := a1*a2;
         //a12 := M2*T1*(M2/dw3); with weight 1/M2
-        t2 := up0 - up1^2;
+        t2 := u2_0 - u2_1^2;
         a12 := -M2*(t1 + t2 + t2);       
         
-        //sp :=  (a12*(vp - v) + M3*k) mod up; s(dw3)
-        sp1 := a12*(vp1 - v1) + M3*(k1 - up1*k2);
-        sp0 := a12*(vp0 - v0) + M3*(k0 - up0*k2);
+        //sp :=  (a12*(v2 - v1) + M3*k) mod u2; s(dw3)
+        sp1 := a12*(v2_1 - v1_1) + M3*(k1 - u2_1*k2);
+        sp0 := a12*(v2_0 - v1_0) + M3*(k0 - u2_0*k2);
         D  := dw3^2;
 
         //Rest same as frequent case with d=dw3
@@ -1207,9 +1207,9 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
             s0 := sp0^2*w3;    //s0
             w4 := D*w3;        
 
-            t0   := s0*u1;
-            upp0 := w4*(v1 - yn1) - s0/2 - up1;
-            vpp0 := upp0*(t0 + yn1 + v1 - upp0*(s0 + upp0 + upp0)) - v0 - s0*u0;
+            t0   := s0*u1_1;
+            upp0 := w4*(v1_1 - yn1) - s0/2 - u2_1;
+            vpp0 := upp0*(t0 + yn1 + v1_1 - upp0*(s0 + upp0 + upp0)) - v1_0 - s0*u1_0;
 
             if ADD_DEBUG then "ADD41"; end if; 
             return 0, 1, upp0, yn1, vpp0,1;
@@ -1219,7 +1219,7 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
         w1 := D - (sp1 - dw3)^2;
 
         if IsZero(w1) then  //s1 = -c3
-            t1 := u1 + u1;
+            t1 := u1_1 + u1_1;
             w0 := sp0 + dw3*t1;
 
             if IsZero(w0) then
@@ -1232,9 +1232,9 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
             s0 := sp0*w0*w2;
             w3 := D*w2;
             
-            t2   := s0*u1 + u0 + u0 + v1 + yn1;
-            upp0 := w3*t2 + s0/2 - up1;
-            vpp0 := upp0*(t2 - upp0*(s0 + t1)) - v0 - s0*u0;
+            t2   := s0*u1_1 + u1_0 + u1_0 + v1_1 + yn1;
+            upp0 := w3*t2 + s0/2 - u2_1;
+            vpp0 := upp0*(t2 - upp0*(s0 + t1)) - v1_0 - s0*u1_0;
 
             if ADD_DEBUG then "ADD43"; end if;
             return 0,1,upp0,yn1,vpp0,0;
@@ -1246,30 +1246,30 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
         s1 := sp1*w3;
         s0 := sp0*w3;
 
-        l0   := s0*u0;
-        t1   := s1*u1;
+        l0   := s0*u1_0;
+        t1   := s1*u1_1;
         l2   := s0 + t1;
-        l1   := (s0 + s1)*(u0 + u1) - l0 - t1;
+        l1   := (s0 + s1)*(u1_0 + u1_1) - l0 - t1;
         
-        vh1  := l1 + v1;
-        upp1 := w4*(s0 + s0 - s1*(l2 + s0)) - up1;
-        t0 := v1 - yn1;
-        upp0 := w4*(t0 + t0 - s0*l2 - s1*(v1 + vh1)) - up0 - up1*upp1;
+        vh1  := l1 + v1_1;
+        upp1 := w4*(s0 + s0 - s1*(l2 + s0)) - u2_1;
+        t0 := v1_1 - yn1;
+        upp0 := w4*(t0 + t0 - s0*l2 - s1*(v1_1 + vh1)) - u2_0 - u2_1*upp1;
 
         t0   := s1 - 2;
         t1   := upp1*t0;
         t2   := l2 - t1;
         t3   := upp0*t2;
         vpp1 := (upp0 + upp1)*(t0 + t2) - vh1 - t1 - t3;
-        vpp0 := t3 - v0 - l0;
+        vpp0 := t3 - v1_0 - l0;
 
         if ADD_DEBUG then "ADD44"; end if;
         return 1,upp1,upp0,vpp1,vpp0,0;
     end if;//d
 
-    //s := R!(Q!u^-1)*(vp-v) mod up;  //Using 2x2 system
-    r0  := vp0 - v0;
-    r1  := vp1 - v1;
+    //s := R!(Q!u1^-1)*(v2-v1) mod u2;  //Using 2x2 system
+    r0  := v2_0 - v1_0;
+    r1  := v2_1 - v1_1;
     sp1 := r0*m3 + r1*m4;
     sp0 := r0*m1 + r1*m2;
     D  := d^2;
@@ -1284,9 +1284,9 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
         s0 := sp0^2*w3;    //s0
         w4 := D*w3;    
 
-        t0   := s0*u1;
-        upp0 := w4*(v1 - yn1) - s0/2 - up1;
-        vpp0 := upp0*(t0 + yn1 + v1 - upp0*(s0 + upp0 + upp0)) - v0 - s0*u0;
+        t0   := s0*u1_1;
+        upp0 := w4*(v1_1 - yn1) - s0/2 - u2_1;
+        vpp0 := upp0*(t0 + yn1 + v1_1 - upp0*(s0 + upp0 + upp0)) - v1_0 - s0*u1_0;
 
         if ADD_DEBUG then "ADD46"; end if;
         return 0, 1, upp0, yn1, vpp0,1;
@@ -1295,7 +1295,7 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
     w1 := D - (sp1 - d)^2;
 
     if IsZero(w1) then  //s1 = -c3
-        t1 := u1 + u1;
+        t1 := u1_1 + u1_1;
         w0 := sp0 + d*t1;
 
         if IsZero(w0) then
@@ -1306,9 +1306,9 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
         w2 := (d*w0)^-1;
         s0 := sp0*w0*w2;
         w3 := D*w2;
-        t2   := s0*u1 + c3*u0 + v1 + yn1;
-        upp0 := w3*t2 + s0/2 - up1;
-        vpp0 := upp0*(t2 - upp0*(s0 + t1)) - v0 - s0*u0;
+        t2   := s0*u1_1 + c3*u1_0 + v1_1 + yn1;
+        upp0 := w3*t2 + s0/2 - u2_1;
+        vpp0 := upp0*(t2 - upp0*(s0 + t1)) - v1_0 - s0*u1_0;
 
         if ADD_DEBUG then "ADD48"; end if;
         return 0,1,upp0,yn1,vpp0,0;
@@ -1320,20 +1320,20 @@ Deg2ADD:= function(u1,u0,v1,v0,up1,up0,vp1,vp0,ccs)
     s1 := sp1*w3;
     s0 := sp0*w3;
 
-    l0   := s0*u0;
-    t1   := s1*u1;
+    l0   := s0*u1_0;
+    t1   := s1*u1_1;
     l2   := s0 + t1;
-    t4  := (s0 + s1)*(u0 + u1) - l0 - t1 + v1;
-    upp1 := w4*(s0 + s0 - s1*(l2 + s0)) - up1;
-    t0 := v1 - yn1;
-    upp0 := w4*(t0 + t0 - s0*l2 - s1*(v1 + t4)) - up0 - up1*upp1;
+    t4  := (s0 + s1)*(u1_0 + u1_1) - l0 - t1 + v1_1;
+    upp1 := w4*(s0 + s0 - s1*(l2 + s0)) - u2_1;
+    t0 := v1_1 - yn1;
+    upp0 := w4*(t0 + t0 - s0*l2 - s1*(v1_1 + t4)) - u2_0 - u2_1*upp1;
 
     t0   := s1 - 2;
     t1   := upp1*t0;
     t2   := l2 - t1;
     t3   := upp0*t2;
     vpp1 := (upp0 + upp1)*(t0 + t2) - t4 - t1 - t3;
-    vpp0 := t3 - v0 - l0;
+    vpp0 := t3 - v1_0 - l0;
 
     if ADD_DEBUG then "ADD49"; end if;
     return 1,upp1,upp0,vpp1,vpp0,0;
@@ -1365,112 +1365,112 @@ ADD:= function(u1,v1,n1,u2,v2,n2,ccs)//startIGNORE
         return DBL(u1,v1,n1,ccs);
     end if;
 
-    u10:= Coeff(u1,0); 
-    u11:= Coeff(u1,1); 
-    u12:= Coeff(u1,2); 
-    v10:= Coeff(v1,0); 
-    v11:= Coeff(v1,1);
-    u20:= Coeff(u2,0); 
-    u21:= Coeff(u2,1); 
-    u22:= Coeff(u2,2); 
-    v20:= Coeff(v2,0); 
-    v21:= Coeff(v2,1);
+    u1_0:= Coeff(u1,0); 
+    u1_1:= Coeff(u1,1); 
+    u1_2:= Coeff(u1,2); 
+    v1_0:= Coeff(v1,0); 
+    v1_1:= Coeff(v1,1);
+    u2_0:= Coeff(u2,0); 
+    u2_1:= Coeff(u2,1); 
+    u2_2:= Coeff(u2,2); 
+    v2_0:= Coeff(v2,0); 
+    v2_1:= Coeff(v2,1);
     n := n1 + n2 - 1;
 
-    if IsOne(u12) then
-        if IsOne(u22) then
-            return Deg2ADD(u11,u10,v11,v10,u21,u20,v21,v20,ccs); //Deg2Add(0)
+    if IsOne(u1_2) then
+        if IsOne(u2_2) then
+            return Deg2ADD(u1_1,u1_0,v1_1,v1_0,u2_1,u2_0,v2_1,v2_0,ccs); //Deg2Add(0)
 
-        elif IsOne(u21) then
+        elif IsOne(u2_1) then
             if IsZero(n2) then
-                return Deg12ADDUP(u20,v20,u11,u10,v11,v10,ccs); //Deg12ADDUP
+                return Deg21ADDUP(u1_1,u1_0,v1_1,v1_0,u2_0,v2_0,ccs); //Deg21ADDUP
             else
-                return Deg12ADD(u20,v20,u11,u10,v11,v10,ccs); //Deg12ADD
+                return Deg21ADD(u1_1,u1_0,v1_1,v1_0,u2_0,v2_0,ccs); //Deg21ADD
             end if;
         else
             if n2 eq 0 then
-                return Deg02ADDUP(u11,u10,v11,v10,ccs); //Deg02ADD with UP Adjust
+                return Deg20ADDUP(u1_1,u1_0,v1_1,v1_0,ccs); //Deg20ADD with UP Adjust
             elif n2 eq 1 then
             
                 if ADD_DEBUG then "ADD50"; end if;
-                return u12,u11,u10,v11,v10,0; //NEUTRAL
+                return u1_2,u1_1,u1_0,v1_1,v1_0,0; //NEUTRAL
             else
-                return Deg02ADDDWN(u11,u10,v11,v10,ccs); //Deg02ADD with DWN Adjust
+                return Deg20ADDDWN(u1_1,u1_0,v1_1,v1_0,ccs); //Deg20ADD with DWN Adjust
             end if;
         end if;
 
-    elif IsOne(u11) then
-        if IsOne(u22) then
+    elif IsOne(u1_1) then
+        if IsOne(u2_2) then
             if IsZero(n1) then
-                return Deg12ADDUP(u10,v10,u21,u20,v21,v20,ccs); //Deg12ADDUP
+                return Deg21ADDUP(u2_1,u2_0,v2_1,v2_0,u1_0,v1_0,ccs); //Deg21ADDUP
             else
-                return Deg12ADD(u10,v10,u21,u20,v21,v20,ccs); //Deg12ADD
+                return Deg21ADD(u2_1,u2_0,v2_1,v2_0,u1_0,v1_0,ccs); //Deg21ADD
             end if;
 
-        elif IsOne(u21) then
+        elif IsOne(u2_1) then
             //n := n1 + n2 - 1;
             if n eq 1 then
-                return Deg1ADDDWN(u10,v10,u20,v20,ccs); //Deg1ADD with DWN Adjust
+                return Deg1ADDDWN(u1_0,v1_0,u2_0,v2_0,ccs); //Deg1ADD with DWN Adjust
             elif n eq -1 then
-                return Deg1ADDUP(u10,v10,u20,v20,ccs); //Deg1ADD with DWN Adjust
+                return Deg1ADDUP(u1_0,v1_0,u2_0,v2_0,ccs); //Deg1ADD with DWN Adjust
             else
-                return Deg1ADD(u10,v10,u20,v20,ccs); //Deg1ADD with DWN Adjust
+                return Deg1ADD(u1_0,v1_0,u2_0,v2_0,ccs); //Deg1ADD with DWN Adjust
             end if;
         else
             if n2 eq 0 then
                 if n1 eq 0 then
-                    return Deg01ADDUP(u10,v10,ccs); //Deg01ADD with UP Adjust
+                    return Deg10ADDUP(u1_0,v1_0,ccs); //Deg10ADD with UP Adjust
                 else
                     if ADD_DEBUG then "ADD51"; end if;
-                    return u12,u11,u10,v11,v10,0; 
+                    return u1_2,u1_1,u1_0,v1_1,v1_0,0; 
                 end if;
             elif n2 eq 1 then
 
                 if ADD_DEBUG then "ADD52"; end if;
-                return u12,u11,u10,v11,v10,n1; //NEUTRAL
+                return u1_2,u1_1,u1_0,v1_1,v1_0,n1; //NEUTRAL
             else
                 if n1 eq 0 then
                     
                     if ADD_DEBUG then "ADD53"; end if;
-                    return u12,u11,u10,v11,v10,1;
+                    return u1_2,u1_1,u1_0,v1_1,v1_0,1;
                 else
-                    return Deg01ADDDWN(u10,v10,ccs); //Deg01ADD with DWN Adjust
+                    return Deg10ADDDWN(u1_0,v1_0,ccs); //Deg10ADD with DWN Adjust
                 end if;
             end if;
         end if;
 
     else 
-        if IsOne(u22) then
+        if IsOne(u2_2) then
             if n1 eq 0 then
-                return Deg02ADDUP(u21,u20,v21,v20,ccs); //Deg02ADD with UP Adjust
+                return Deg20ADDUP(u2_1,u2_0,v2_1,v2_0,ccs); //Deg20ADD with UP Adjust
             elif n1 eq 1 then
                 
                 if ADD_DEBUG then "ADD54"; end if;
-                return u22,u21,u20,v21,v20,0; //NEUTRAL
+                return u2_2,u2_1,u2_0,v2_1,v2_0,0; //NEUTRAL
             else
-                return Deg02ADDDWN(u21,u20,v21,v20,ccs); //Deg02ADD with DWN Adjust
+                return Deg20ADDDWN(u2_1,u2_0,v2_1,v2_0,ccs); //Deg20ADD with DWN Adjust
             end if;
 
-        elif IsOne(u21) then
+        elif IsOne(u2_1) then
             if n1 eq 0 then
                 if n2 eq 0 then
-                    return Deg01ADDUP(u20,v20,ccs); //Deg01ADD with UP Adjust
+                    return Deg10ADDUP(u2_0,v2_0,ccs); //Deg10ADD with UP Adjust
                 else
 
                     if ADD_DEBUG then "ADD55"; end if;
-                    return u22,u21,u20,v21,v20,0; 
+                    return u2_2,u2_1,u2_0,v2_1,v2_0,0; 
                 end if;
             elif n1 eq 1 then
 
                 if ADD_DEBUG then "ADD56"; end if;
-                return u22,u21,u20,v21,v20,n2; //NEUTRAL
+                return u2_2,u2_1,u2_0,v2_1,v2_0,n2; //NEUTRAL
             else
                 if n2 eq 0 then
 
                     if ADD_DEBUG then "ADD57"; end if;
-                    return u22,u21,u20,v21,v20,1;
+                    return u2_2,u2_1,u2_0,v2_1,v2_0,1;
                 else
-                    return Deg01ADDDWN(u20,v20,ccs); //Deg01ADD with DWN Adjust
+                    return Deg10ADDDWN(u2_0,v2_0,ccs); //Deg10ADD with DWN Adjust
                 end if;
             end if;
 

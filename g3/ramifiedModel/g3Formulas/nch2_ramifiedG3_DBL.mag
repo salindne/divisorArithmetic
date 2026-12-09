@@ -22,7 +22,7 @@
 
 ///////////////////////////////////////////////////////////////////////////////
 // Deg1DBL():
-// Input: u0,v0:  Mumford coordinates for degree one divisor D
+// Input: u1_0,v1_0:  Mumford coordinates for degree one divisor D
 //                     (shares the degree-3 signature; coefficients above
 //                     degree one are structurally zero here)
 //        f5..f1: curve coefficients
@@ -32,39 +32,39 @@
 // Description: Computes the explicit formula for doubling a degree one
 //              divisor.
 ///////////////////////////////////////////////////////////////////////////////
-Deg1DBL:= function(u0, v0, f5, f4, f3, f2, f1)
+Deg1DBL:= function(u1_0, v1_0, f5, f4, f3, f2, f1)
     /* //startIGNORE
     //Poly Dev Testing
-    FF := Parent(u0);
+    FF := Parent(u1_0);
     R<x> := PolynomialRing(FF);
     f := x^7 + f5*x^5 + f4*x^4 + f3*x^3 + f2*x^2 + f1*x;
-    u := x + u0;
-    v := R!v0;
+    u1 := x + u1_0;
+    v1 := R!v1_0;
 
-    d := v + v;                 //(v + v) mod u, and v is already a constant
+    d := v1 + v1;                 //(v1 + v1) mod u1, and v1 is already a constant
     if IsZero(d) then
         return 0, 0, 0, 1, 0, 0, 0;
     end if;
-    k := (f - v^2) div u;
+    k := (f - v1^2) div u1;
     b1 := FF!d^-1;
-    s := b1*k mod u;
-    upp := u^2;
-    vpp := (v + u*s) mod upp;
+    s := b1*k mod u1;
+    upp := u1^2;
+    vpp := (v1 + u1*s) mod upp;
     return Coeff(upp,3), Coeff(upp,2), Coeff(upp,1), Coeff(upp,0),
            Coeff(vpp,2), Coeff(vpp,1), Coeff(vpp,0);
     */ //endIGNORE
     
-	//d := v + v;
-    d:= v0 + v0;
+	//d := v1 + v1;
+    d:= v1_0 + v1_0;
 	if IsZero(d) then
-		if (DBL_DEBUG) then "DBL00"; end if;		// Deg1DBL: gcd(u,2v) = u, DA = P1 s.t. 2P1 = P0
+		if (DBL_DEBUG) then "DBL00"; end if;		// Deg1DBL: gcd(u1,2v) = u1, DA = P1 s.t. 2P1 = P0
 		return 0, 0, 0, 1, 0, 0, 0;
 	end if;
 
-	//k := (f - v^2) div u;
-	//k0:= t1*(t1*(7*t1 + 5*f5) + 3*f3) + f1 - u0*(t1*(4*f4) + 2*f2);
-	t1:= u0^2;
-	t2:= u0 + u0;
+	//k := (f - v1^2) div u1;
+	//k0:= t1*(t1*(7*t1 + 5*f5) + 3*f3) + f1 - u1_0*(t1*(4*f4) + 2*f2);
+	t1:= u1_0^2;
+	t2:= u1_0 + u1_0;
 	t3:= t1 + f5;
 	t4:= t3 + t3;
 	t5:= t4 + t1;
@@ -77,17 +77,17 @@ Deg1DBL:= function(u0, v0, f5, f4, f3, f2, f1)
 	k0:= t1*(t1*t7 + t9) + f1 - t2*t11;
 	
 	//b1 := FF!d^-1;
-    //s := b1*k mod u;
+    //s := b1*k mod u1;
 	b1:= d^-1;
 	s0:= b1*k0;
 	
-	//upp := u^2;
+	//upp := u1^2;
 	//upp0 := t1;
 	//upp1 := t2;
 
-	//vpp := (v + u*s) mod upp;
+	//vpp := (v1 + u1*s) mod upp;
 	//vpp1:= s0;
-	vpp0:= u0*s0 + v0;
+	vpp0:= u1_0*s0 + v1_0;
 	
 	if (DBL_DEBUG) then "DBL01"; end if;		// Deg1DBL: Typical
 	return 0, 1, t2, t1, 0, s0, vpp0;
@@ -96,7 +96,7 @@ end function;
 
 ///////////////////////////////////////////////////////////////////////////////
 // Deg2DBL():
-// Input:    u1,u0,v1,v0: Mumford coordinates for degree two divisor D
+// Input:    u1_1,u1_0,v1_1,v1_0: Mumford coordinates for degree two divisor D
 //                        (shares the degree-3 signature; coefficients above
 //                        degree two are structurally zero here)
 //        f5,f4,f3,f2,f1: curve coefficients
@@ -106,118 +106,118 @@ end function;
 // Description: Computes the explicit formula for doubling a degree two
 //              divisor.
 ///////////////////////////////////////////////////////////////////////////////
-Deg2DBL:= function(u1, u0, v1, v0, f5, f4, f3, f2, f1)
+Deg2DBL:= function(u1_1, u1_0, v1_1, v1_0, f5, f4, f3, f2, f1)
     /* //startIGNORE
     //Poly Dev Testing
-    FF := Parent(u0);
+    FF := Parent(u1_0);
     R<x> := PolynomialRing(FF);
     f := x^7 + f5*x^5 + f4*x^4 + f3*x^3 + f2*x^2 + f1*x;
-    u := x^2 + u1*x + u0;
-    v := v1*x + R!v0;
-    Q := quo<R | u>;
+    u1 := x^2 + u1_1*x + u1_0;
+    v1 := v1_1*x + R!v1_0;
+    Q := quo<R | u1>;
 
-    d := Resultant(u, v + v);
+    d := Resultant(u1, v1 + v1);
     if IsZero(d) then
-        dw1 := (v + v) mod u;
+        dw1 := (v1 + v1) mod u1;
         if IsZero(dw1) then
-            //gcd(u, 2v) = u: both points are ramified, so doubling kills both
+            //gcd(u1, 2v) = u1: both points are ramified, so doubling kills both
             return 0, 0, 0, 1, 0, 0, 0;
         end if;
         b1 := LeadingCoefficient(dw1)^-1;
-        k := (f - v^2) div u;
-        u := ExactQuotient(u, dw1*b1);
-        s := b1*k mod u;
-        upp := u^2;
-        vpp := (v + u*s) mod upp;
+        k := (f - v1^2) div u1;
+        u1 := ExactQuotient(u1, dw1*b1);
+        s := b1*k mod u1;
+        upp := u1^2;
+        vpp := (v1 + u1*s) mod upp;
         return Coeff(upp,3), Coeff(upp,2), Coeff(upp,1), Coeff(upp,0), 
 			   Coeff(vpp,2), Coeff(vpp,1), Coeff(vpp,0);
     end if;
-    //gcd(u, 2v) = 1
-    dw1 := (v + v) mod u;
+    //gcd(u1, 2v) = 1
+    dw1 := (v1 + v1) mod u1;
     b1 := R!((Q!dw1)^-1);
-    k := (f - v^2) div u;
-    s := b1*k mod u;
-    M2 := ExactQuotient(s*(v + v) - k, u);
+    k := (f - v1^2) div u1;
+    s := b1*k mod u1;
+    M2 := ExactQuotient(s*(v1 + v1) - k, u1);
     upp := -s^2 - M2;
     upp := upp/LeadingCoefficient(upp);
-    vpp := (-u*s - v) mod upp;
+    vpp := (-u1*s - v1) mod upp;
     return Coeff(upp,3), Coeff(upp,2), Coeff(upp,1), Coeff(upp,0),
            Coeff(vpp,2), Coeff(vpp,1), Coeff(vpp,0);
     */ //endIGNORE
 
-    //d := Resultant(u, v + v);
-    m4:= v0 + v0;
-    m3:= -v1 - v1;
-    m1:= m4 + m3*u1;
-    m2:= -m3*u0;
+    //d := Resultant(u1, v1 + v1);
+    m4:= v1_0 + v1_0;
+    m3:= -v1_1 - v1_1;
+    m1:= m4 + m3*u1_1;
+    m2:= -m3*u1_0;
     d:= m4*m1 - m2*m3;
 	
 	if IsZero(d) then
-		//dw1 := (v + v) mod u;
+		//dw1 := (v1 + v1) mod u1;
 		if IsZero(m3) then
-			if (DBL_DEBUG) then "DBL02"; end if;		// Deg2DBL: gcd(u,2v) = u, DA = P1+P2 s.t. 2P1 = P0 & 2P2 = P0
+			if (DBL_DEBUG) then "DBL02"; end if;		// Deg2DBL: gcd(u1,2v) = u1, DA = P1+P2 s.t. 2P1 = P0 & 2P2 = P0
 			return 0, 0, 0, 1, 0, 0, 0;
 		end if;
 
 	    //b1 := LeadingCoefficient(dw1)^-1;
 		b1:= m3^-1;
         
-		//k := (f - v^2) div u;     //exact 
-		t1:= u1^2;
-		t2:= u0*u1;
-		t3:= u0 + u1;
-		t5:= u0 - t1;			// u0 + u1*k4, with k4 = -u1 at f6 = 0
+		//k := (f - v1^2) div u1;     //exact 
+		t1:= u1_1^2;
+		t2:= u1_0*u1_1;
+		t3:= u1_0 + u1_1;
+		t5:= u1_0 - t1;			// u1_0 + u1_1*k4, with k4 = -u1_1 at f6 = 0
 
-		//k4:= -u1;
+		//k4:= -u1_1;
 		k3:= f5 - t5;
-		t7:= u1*k3;
+		t7:= u1_1*k3;
 		k2:= f4 + t2 - t7;
-		t8:= u0*k2;
+		t8:= u1_0*k2;
 		k1:= f3 - t3*(k2 + k3) + t8 + t7;		// karatsuba
-		k0:= f2 - v1^2 - t8 - u1*k1;
+		k0:= f2 - v1_1^2 - t8 - u1_1*k1;
 		
 
-        //u := ExactQuotient(u, dw1*b1);
-        u0:= u1 + m4*b1;
+        //u1 := ExactQuotient(u1, dw1*b1);
+        u1_0:= u1_1 + m4*b1;
 
-		//s := b1*k mod u;
-        t9:= (u0 + u1)*u0 + k3;
-        t9:= t9*u0 - k2;
-        t9:= t9*u0 + k1;
-        s0:= b1*(t9*u0 - k0);
+		//s := b1*k mod u1;
+        t9:= (u1_0 + u1_1)*u1_0 + k3;
+        t9:= t9*u1_0 - k2;
+        t9:= t9*u1_0 + k1;
+        s0:= b1*(t9*u1_0 - k0);
         
-        //upp := u^2;
-        upp1:= u0 + u0;
-        upp0:= u0^2;
+        //upp := u1^2;
+        upp1:= u1_0 + u1_0;
+        upp0:= u1_0^2;
         
-        //vpp := (v + u*s) mod upp;
-        vpp1:= s0 + v1;
-        vpp0:= u0*s0 + v0;
+        //vpp := (v1 + u1*s) mod upp;
+        vpp1:= s0 + v1_1;
+        vpp0:= u1_0*s0 + v1_0;
         
-		if (DBL_DEBUG) then "DBL03"; end if;		// Deg2DBL: gcd(u,2v) = d, DA = P1+P2 s.t. 2P1 = P0
+		if (DBL_DEBUG) then "DBL03"; end if;		// Deg2DBL: gcd(u1,2v) = d, DA = P1+P2 s.t. 2P1 = P0
         return 0, 1, upp1, upp0, 0, vpp1, vpp0;
 	end if;//d
 	
-	//k := (f - v^2) div u;
-	t1:= u1^2;
-	t2:= u0*u1;
-	t3:= u0 + u1;
-	t5:= u0 - t1;			// u0 + u1*k4, with k4 = -u1 at f6 = 0
+	//k := (f - v1^2) div u1;
+	t1:= u1_1^2;
+	t2:= u1_0*u1_1;
+	t3:= u1_0 + u1_1;
+	t5:= u1_0 - t1;			// u1_0 + u1_1*k4, with k4 = -u1_1 at f6 = 0
 
-	//k4:= -u1;
+	//k4:= -u1_1;
 	k3:= f5 - t5;
-	t7:= u1*k3;
+	t7:= u1_1*k3;
 	k2:= f4 + t2 - t7;
-	t8:= u0*k2;
+	t8:= u1_0*k2;
 	k1:= f3 - t3*(k2 + k3) + t8 + t7;		// karatsuba
-	k0:= f2 - v1^2 - t8 - u1*k1;
+	k0:= f2 - v1_1^2 - t8 - u1_1*k1;
 	
-	//s := b1*k mod u;
-	//kp4:= k4 - u1;
+	//s := b1*k mod u1;
+	//kp4:= k4 - u1_1;
 	kp3:= k3 - t5 + t1;
-	t9:= u1*kp3;
+	t9:= u1_1*kp3;
 	kp2:= k2 + t2 + t2 - t9;
-	t10:= u0*kp2;	
+	t10:= u1_0*kp2;	
 	kp1:= k1 - t3*(kp2 + kp3) + t9 + t10;		// karatsuba
 	kp0:= k0 - t10;
 	sp0:= kp0*m1 + kp1*m2;
@@ -228,11 +228,11 @@ Deg2DBL:= function(u1, u0, v1, v0, f5, f4, f3, f2, f1)
 	s1:= sp1*w1;
 	s0:= sp0*w1;
 	
-	//M2 := ExactQuotient(s*(v + v) - k, u);
+	//M2 := ExactQuotient(s*(v1 + v1) - k, u1);
 	//M23:= -1;
-	M22:= u1 + u1;
-	//M21:= -kp3;   				// u1*M21 = -t9
-	M20:= -m3*s1 - k2 - t2 - t2 + t9; // u0*M22 = 2*u0*u1 = t2 + t2
+	M22:= u1_1 + u1_1;
+	//M21:= -kp3;   				// u1_1*M21 = -t9
+	M20:= -m3*s1 - k2 - t2 - t2 + t9; // u1_0*M22 = 2*u1_0*u1_1 = t2 + t2
 
 	//upp := -s^2 - M2;
     //upp := upp/LeadingCoefficient(upp);
@@ -241,10 +241,10 @@ Deg2DBL:= function(u1, u0, v1, v0, f5, f4, f3, f2, f1)
 	upp1:= t11 + t11 + kp3;
 	upp0:= - s0^2 - M20;
 	
-	//vpp := (-u*s - v) mod upp;
-	vpp2:= s1*(upp2 - u1) - s0;
-	vpp1:= s1*(upp1 - u0) - s0*u1 - v1;
-	vpp0:= upp0*s1 - s0*u0 - v0;
+	//vpp := (-u1*s - v1) mod upp;
+	vpp2:= s1*(upp2 - u1_1) - s0;
+	vpp1:= s1*(upp1 - u1_0) - s0*u1_1 - v1_1;
+	vpp0:= upp0*s1 - s0*u1_0 - v1_0;
 	
 	if (DBL_DEBUG) then "DBL04"; end if;		// Deg2DBL: Typical
 	return 1, upp2, upp1, upp0, vpp2, vpp1, vpp0;
@@ -253,7 +253,7 @@ end function;
 
 ///////////////////////////////////////////////////////////////////////////////
 // Deg3DBL():
-// Input: u2..u0, v2..v0: Mumford coordinates for degree three divisor D
+// Input: u1_2..u1_0, v1_2..v1_0: Mumford coordinates for degree three divisor D
 //                f5..f1:    curve coefficients
 //
 // Output: Mumford coordinates upp3, upp2, upp1, upp0, vpp2, vpp1, vpp0 for D3 = 2*D
@@ -261,86 +261,86 @@ end function;
 // Description: Computes the explicit formula for doubling a degree three
 //              divisor.
 ///////////////////////////////////////////////////////////////////////////////
-Deg3DBL:= function(u2, u1, u0, v2, v1, v0, f5, f4, f3, f2, f1)
+Deg3DBL:= function(u1_2, u1_1, u1_0, v1_2, v1_1, v1_0, f5, f4, f3, f2, f1)
     /* //startIGNORE
     //Poly Dev Testing
-    FF := Parent(u0);
+    FF := Parent(u1_0);
     R<x> := PolynomialRing(FF);
     f := x^7 + f5*x^5 + f4*x^4 + f3*x^3 + f2*x^2 + f1*x;
-    u := x^3 + u2*x^2 + u1*x + u0;
-    v := v2*x^2 + v1*x + v0;
-    Q := quo<R | u>;
+    u1 := x^3 + u1_2*x^2 + u1_1*x + u1_0;
+    v1 := v1_2*x^2 + v1_1*x + v1_0;
+    Q := quo<R | u1>;
 
-    dw := (v + v) mod u;
-    d  := Resultant(u, v + v);
+    dw := (v1 + v1) mod u1;
+    d  := Resultant(u1, v1 + v1);
     if IsZero(d) then
         if IsZero(dw) then
-            //gcd(u, 2v) = u: every point ramified, so doubling kills them all
+            //gcd(u1, 2v) = u1: every point ramified, so doubling kills them all
             return 0, 0, 0, 1, 0, 0, 0;
         end if;
-        //dw2 := dw/dw1, the monic gcd. At deg u = 3 it is NOT dw made monic --
+        //dw2 := dw/dw1, the monic gcd. At deg u1 = 3 it is NOT dw made monic --
         //dw can be quadratic while the gcd is linear -- so it is its own object.
         //Deg2DBL, where dw is at most linear, may take dw directly.
-        dw2 := GCD(u, dw);
-        //Cantor with a gcd keeps the k above, the quotient by the ORIGINAL u,
-        //and builds vpp on the original v. Reducing either first is wrong.
+        dw2 := GCD(u1, dw);
+        //Cantor with a gcd keeps the k above, the quotient by the ORIGINAL u1,
+        //and builds vpp on the original v1. Reducing either first is wrong.
         if Degree(dw2) eq 2 then
-            //deg dw2 = 2: two points ramified. u comes out linear and s a scalar,
+            //deg dw2 = 2: two points ramified. u1 comes out linear and s a scalar,
             //so upp is degree 2 and needs no reduction.
-			k   := (f - v^2) div u;
-            u   := ExactQuotient(u, dw2);
-            b1  := R!((quo<R | u>!(ExactQuotient(v + v, dw2)))^-1);
-            s   := b1*k mod u;
-            upp := u^2;
-            vpp := (v + u*s) mod upp;
+			k   := (f - v1^2) div u1;
+            u1   := ExactQuotient(u1, dw2);
+            b1  := R!((quo<R | u1>!(ExactQuotient(v1 + v1, dw2)))^-1);
+            s   := b1*k mod u1;
+            upp := u1^2;
+            vpp := (v1 + u1*s) mod upp;
             return Coeff(upp,3), Coeff(upp,2), Coeff(upp,1), Coeff(upp,0),
                    Coeff(vpp,2), Coeff(vpp,1), Coeff(vpp,0);
         end if;
-        //deg dw2 = 1: one point ramified, u stays quadratic. Composing then
+        //deg dw2 = 1: one point ramified, u1 stays quadratic. Composing then
         //reducing would build a degree-4 upp; s^2 + M2 is those two steps at
-        //once. With vpp = v + u*s, f - vpp*vpp = u*(dw2*k - s*(2v)
-        //- u*s^2), so upp = -s^2 - (s*(2v) - dw2*k)/u. The dw2*k there is the
+        //once. With vpp = v1 + u1*s, f - vpp*vpp = u1*(dw2*k - s*(2v)
+        //- u1*s^2), so upp = -s^2 - (s*(2v) - dw2*k)/u1. The dw2*k there is the
         //explicit code's kt.
-		k  := (f - v^2) div u;
-        u   := ExactQuotient(u, dw2);
-        b1  := R!((quo<R | u>!(ExactQuotient(v + v, dw2)))^-1);
-        s   := b1*k mod u;
-        M2  := ExactQuotient(s*(v + v) - dw2*k, u);
+		k  := (f - v1^2) div u1;
+        u1   := ExactQuotient(u1, dw2);
+        b1  := R!((quo<R | u1>!(ExactQuotient(v1 + v1, dw2)))^-1);
+        s   := b1*k mod u1;
+        M2  := ExactQuotient(s*(v1 + v1) - dw2*k, u1);
         upp := -s^2 - M2;
         upp := upp/LeadingCoefficient(upp);
-        vpp := (-u*s - v) mod upp;
+        vpp := (-u1*s - v1) mod upp;
         return Coeff(upp,3), Coeff(upp,2), Coeff(upp,1), Coeff(upp,0),
                Coeff(vpp,2), Coeff(vpp,1), Coeff(vpp,0);
     end if;
 
-    //gcd(u, 2v) = 1
-	k  := (f - v^2) div u;
+    //gcd(u1, 2v) = 1
+	k  := (f - v1^2) div u1;
     b1 := R!((Q!dw)^-1);
-    s  := b1*k mod u;
+    s  := b1*k mod u1;
 
     if Degree(s) lt 2 then
         //deg s < 2: s^2 + M2 is degree 3 already, so no continued-fraction step
-        M2  := ExactQuotient(s*(v + v) - k, u);
+        M2  := ExactQuotient(s*(v1 + v1) - k, u1);
         upp := -s^2 - M2;
         upp := upp/LeadingCoefficient(upp);
-        vpp := (-u*s - v) mod upp;
+        vpp := (-u1*s - v1) mod upp;
         return Coeff(upp,3), Coeff(upp,2), Coeff(upp,1), Coeff(upp,0),
                Coeff(vpp,2), Coeff(vpp,1), Coeff(vpp,0);
     end if;
 
     //deg s = 2: one continued-fraction step, as arb_splitG3_DBL does
-    q   := u div s;
-    r   := u mod s;
-    M2  := ExactQuotient(r*(v + v) + q*k, u);
+    q   := u1 div s;
+    r   := u1 mod s;
+    M2  := ExactQuotient(r*(v1 + v1) + q*k, u1);
     upp := r^2 - q*M2;
-    l   := ExactQuotient(u*r - upp, q);
+    l   := ExactQuotient(u1*r - upp, q);
     upp := upp/LeadingCoefficient(upp);
-    vpp := (l - v) mod upp;
+    vpp := (l - v1) mod upp;
     return Coeff(upp,3), Coeff(upp,2), Coeff(upp,1), Coeff(upp,0),
            Coeff(vpp,2), Coeff(vpp,1), Coeff(vpp,0);
     */ //endIGNORE
 	
-    // Original Setup T for (s*up1 = vp-v) mod up2
+    // Original Setup T for (s*up1 = vp-v1) mod up2
     // |t1,t2,t3|
     // |t4,t5,t6|
     // |t7,t8,t9|
@@ -350,90 +350,90 @@ Deg3DBL:= function(u2, u1, u0, v2, v1, v0, f5, f4, f3, f2, f1)
     // | m4= t6*t7-t4*t9,  m5= t1*t9-t3*t7, m6= t3*t4-t1*t6 |
     // | m7= t4*t8-t5*t7,  m8= t2*t7-t1*t8, m9= t1*t5-t2*t4 |
 
-    t1 := v0 + v0;
-    t4 := v1 + v1;					
-    t7 := v2 + v2;					
-	t2 := -u0*t7;
-    t5 := t1 - u1*t7;
-    t8 := t4 - u2*t7;    
-    //t3 := -u0*t8;
-    //t6 := t2 - u1*t8;
-    //t9 := t5 - u2*t8;
+    t1 := v1_0 + v1_0;
+    t4 := v1_1 + v1_1;					
+    t7 := v1_2 + v1_2;					
+	t2 := -u1_0*t7;
+    t5 := t1 - u1_1*t7;
+    t8 := t4 - u1_2*t7;    
+    //t3 := -u1_0*t8;
+    //t6 := t2 - u1_1*t8;
+    //t9 := t5 - u1_2*t8;
 
 	// Bottom row of the adjugate needs only columns 1 and 2 of T.
 	m9 := t1*t5 - t4*t2;
 	m8 := t7*t2 - t1*t8;
 	m7 := t4*t8 - t7*t5;
 
-	// Column 3 of T is x*(column 2) reduced mod u, so the remaining six
+	// Column 3 of T is x*(column 2) reduced mod u1, so the remaining six
 	// adjugate entries are shifts of the bottom row with one multiplication each,
 	// not a 2x2 minor. m4 and m6 are the only two the determinant does not
 	// read, so they wait until the generic path below.
-	m5 := m9 + u2*m8;
-	m3 := -u0*m8;
-	m2 := -u0*m7;
-	m1 := m5 + u1*m7;
+	m5 := m9 + u1_2*m8;
+	m3 := -u1_0*m8;
+	m2 := -u1_0*m7;
+	m1 := m5 + u1_1*m7;
     d := t1*m1 + t4*m2 + t7*m3; //Determinant of T = t1*m1 + t4*m2 + t7*m3
 
-	// if gcd(u,2v) != 1
+	// if gcd(u1,2v) != 1
 	if IsZero(d) then
-		//dw := (v + v) mod u; //dw1 = t7, dw0 = t4
+		//dw := (v1 + v1) mod u1; //dw1 = t7, dw0 = t4
 		if IsZero(t4) and IsZero(t7) then
-			if (DBL_DEBUG) then "DBL05"; end if;		// Deg3DBL: gcd(u,2v) = u, DA = P1+P2+P3 s.t. 2P1 = P0 & 2P2 = P0 & 2P3 = P0
+			if (DBL_DEBUG) then "DBL05"; end if;		// Deg3DBL: gcd(u1,2v) = u1, DA = P1+P2+P3 s.t. 2P1 = P0 & 2P2 = P0 & 2P3 = P0
 			return 0, 0, 0, 1, 0, 0, 0;
 		end if;//t4t7
-		//dw2 := GCD(u, dw); //dw21:= m7, dw20:= -m8;
+		//dw2 := GCD(u1, dw); //dw21:= m7, dw20:= -m8;
 		if IsZero(m7) then
 
-            //k:= (f - v^2) div u;
-			t2:= u2^2;
-			t5:= u0 + u0;
-			t9:= u1 + u1;
+            //k:= (f - v1^2) div u1;
+			t2:= u1_2^2;
+			t5:= u1_0 + u1_0;
+			t9:= u1_1 + u1_1;
 			t12:= f5 + t2 - t9;		// k2 is two additions from it, and k1 one
 			k2:= t12 + t2 + t2;
-			k1:= f4 - v2^2 - t5 + u2*(t9 - t12);
-			k0:= f3 + u1*(u1 + t2 - f5) + u2*(t5 - k1) - v1*t7;		// convenient precomputation
+			k1:= f4 - v1_2^2 - t5 + u1_2*(t9 - t12);
+			k0:= f3 + u1_1*(u1_1 + t2 - f5) + u1_2*(t5 - k1) - v1_1*t7;		// convenient precomputation
 
-            //b1:= R!((quo<R | u>!(ExactQuotient(v + v, dw2)))^-1);
+            //b1:= R!((quo<R | u1>!(ExactQuotient(v1 + v1, dw2)))^-1);
 			b1:= t7^-1;
 
-			//u:= ExactQuotient(u, dw2);
-			u0:= u2 - t4*b1;
+			//u1:= ExactQuotient(u1, dw2);
+			u1_0:= u1_2 - t4*b1;
 
-			//s:= b1*k mod u;
-			s0:= ((k2*u0 - k1)*u0 + k0)*b1;
+			//s:= b1*k mod u1;
+			s0:= ((k2*u1_0 - k1)*u1_0 + k0)*b1;
 
-			//upp:= u^2;
-			upp1:= u0 + u0;
-			upp0:= u0^2;
+			//upp:= u1^2;
+			upp1:= u1_0 + u1_0;
+			upp0:= u1_0^2;
 
-			//vpp:= (v + u*s) mod upp;
-			vpp1:= s0 + v1 - upp1*v2;
-			vpp0:= u0*s0 + v0 - upp0*v2;
+			//vpp:= (v1 + u1*s) mod upp;
+			vpp1:= s0 + v1_1 - upp1*v1_2;
+			vpp0:= u1_0*s0 + v1_0 - upp0*v1_2;
 
-			if (DBL_DEBUG) then "DBL06"; end if;		// Deg3DBL: gcd(u,2v) = d, DA = P1+P2+P3 s.t. 2P1 = P0 & 2P2 = P0
+			if (DBL_DEBUG) then "DBL06"; end if;		// Deg3DBL: gcd(u1,2v) = d, DA = P1+P2+P3 s.t. 2P1 = P0 & 2P2 = P0
 			return 0, 1, upp1, upp0, 0, vpp1, vpp0;
 		end if;//m7
 
-		//k := (f - v^2) div u;
+		//k := (f - v1^2) div u1;
 		// kp, the quotient itself, degree 4
-		t2:= u2^2;
-		//kp3:= -u2;
-		kp2:= f5 - u1 + t2;
-		kp1:= f4 - u0 - v2^2 - u2*(kp2 - u1);                      // no karatsuba, use u2 multiplication
-		//kp0:= f3 - f6*u0 - h3*v0 - h2*v1 - u2*(kp1 - u0) - u1*(kp2) - v2*(h1 + 2*v1);
+		t2:= u1_2^2;
+		//kp3:= -u1_2;
+		kp2:= f5 - u1_1 + t2;
+		kp1:= f4 - u1_0 - v1_2^2 - u1_2*(kp2 - u1_1);                      // no karatsuba, use u1_2 multiplication
+		//kp0:= f3 - f6*u1_0 - h3*v1_0 - h2*v1_1 - u1_2*(kp1 - u1_0) - u1_1*(kp2) - v1_2*(h1 + 2*v1_1);
 
-		// k = kp mod u -- s's reduction below, hoisted to where the original u is still live. The
-		// new u divides this one, so reducing against it here is equivalent and shortens s.
-		//k3:= -u2 - u2;
-		k2:= kp2 - u1 + t2 + t2;
-		t5:= kp1 - u0;
-		k1:= t5 + u1*(u2 + u2);
-		//k0:= kp0 - u0*k3;
-		k0:= f3 - u2*(t5 - u0 - u0) - u1*kp2 - v2*t4;
+		// k = kp mod u1 -- s's reduction below, hoisted to where the original u1 is still live. The
+		// new u1 divides this one, so reducing against it here is equivalent and shortens s.
+		//k3:= -u1_2 - u1_2;
+		k2:= kp2 - u1_1 + t2 + t2;
+		t5:= kp1 - u1_0;
+		k1:= t5 + u1_1*(u1_2 + u1_2);
+		//k0:= kp0 - u1_0*k3;
+		k0:= f3 - u1_2*(t5 - u1_0 - u1_0) - u1_1*kp2 - v1_2*t4;
 
-		//u  := ExactQuotient(u, dw2);
-		//b1 := R!((quo<R | u>!(ExactQuotient(v + v, dw2)))^-1);
+		//u1  := ExactQuotient(u1, dw2);
+		//b1 := R!((quo<R | u1>!(ExactQuotient(v1 + v1, dw2)))^-1);
 		// Both divide by dw2 made monic, so w1 = 1/m7 is formed once and serves dm and b1 alike.
 		w1:= m7^-1;
 
@@ -441,26 +441,26 @@ Deg3DBL:= function(u2, u1, u0, v2, v1, v0, f5, f4, f3, f2, f1)
 		//dm1:= 1;
 		dm0:= -m8*w1;
 
-		// b1 = (2v)^-1 = -(u/d)*w1
+		// b1 = (2v)^-1 = -(u1/d)*w1
 		b11:= -t7*w1;
 		b10:= t8*w1;
 
-		// u = u/dm
-		un1:= u2 - dm0;
-		un0:= u1 - un1*dm0;
+		// u1 = u1/dm
+		un1:= u1_2 - dm0;
+		un0:= u1_1 - un1*dm0;
 
-		//s := b1*k mod u;
-		// Fused: the same multiplications as forming sp = k/(2v) and then sp mod u with karatsuba
+		//s := b1*k mod u1;
+		// Fused: the same multiplications as forming sp = k/(2v) and then sp mod u1 with karatsuba
 		// twice, and fewer additions.
 		t8:= k2*un1 - k1;
 		t9:= k2*un0 - k0;
 		s1:= (t8*un1 - t9)*b11 - t8*b10;
 		s0:= (t8*un0)*b11 - t9*b10;
 
-		//M2 := ExactQuotient(s*(v + v) - dw2*k, u);
+		//M2 := ExactQuotient(s*(v1 + v1) - dw2*k, u1);
 		//M23:= -1; so -s^2 - M2 is already monic and the normalisation costs nothing.
 		M22:= un1 + un1;			
-		M21:= s1*t7 - kp2 + dm0*u2 + un0 - un1*M22;
+		M21:= s1*t7 - kp2 + dm0*u1_2 + un0 - un1*M22;
 		M20:= s1*t4 + s0*t7 - kp1 - dm0*kp2 - un1*M21 - un0*M22;
 
 		//upp := -s^2 - M2;
@@ -471,31 +471,31 @@ Deg3DBL:= function(u2, u1, u0, v2, v1, v0, f5, f4, f3, f2, f1)
 		upp1:= t10 + t10 - M21;
 		upp0:= -s0^2 - M20;
 
-		//vpp := (-u*s - v) mod upp;
-		vpp2:= s1*(upp2 - un1) - s0 - v2;
-		vpp1:= s1*(upp1 - un0) - s0*un1 - v1;
-		vpp0:= upp0*s1 - s0*un0 - v0;
+		//vpp := (-u1*s - v1) mod upp;
+		vpp2:= s1*(upp2 - un1) - s0 - v1_2;
+		vpp1:= s1*(upp1 - un0) - s0*un1 - v1_1;
+		vpp0:= upp0*s1 - s0*un0 - v1_0;
 
-		if (DBL_DEBUG) then "DBL07"; end if;		// Deg3DBL: gcd(u,2v) = dw, DA = P1+P2+P3 s.t. 2P1 = P0 & 2P2 = P0
+		if (DBL_DEBUG) then "DBL07"; end if;		// Deg3DBL: gcd(u1,2v) = dw, DA = P1+P2+P3 s.t. 2P1 = P0 & 2P2 = P0
 		return 1, upp2, upp1, upp0, vpp2, vpp1, vpp0;
 	end if;//d
 	
-    //k:= (f - v^2) div u (mod u)
-	t2:= u2^2;
-	t8:= u0 + u0;
-	t9:= u1 + u1;
+    //k:= (f - v1^2) div u1 (mod u1)
+	t2:= u1_2^2;
+	t8:= u1_0 + u1_0;
+	t9:= u1_1 + u1_1;
 	t11:= f5 + t2 - t9;			// M20's prefix below, and k2 is two additions from it
 	k2:= t11 + t2 + t2;
-	k1:= f4 - v2^2 - t8 + u2*(t9 - t11);
-	k0:= f3 + u1*(u1 + t2 - f5) + u2*(t8 - k1) - v1*t7;     // convenient precomputation
+	k1:= f4 - v1_2^2 - t8 + u1_2*(t9 - t11);
+	k0:= f3 + u1_1*(u1_1 + t2 - f5) + u1_2*(t8 - k1) - v1_1*t7;     // convenient precomputation
 	
 	// the two adjugate entries the determinant did not need
-	m4 := m8 + u2*m7;
-	m6 := m2 - u1*m8;
+	m4 := m8 + u1_2*m7;
+	m6 := m2 - u1_1*m8;
 
-	//s  := b1*k mod u;
+	//s  := b1*k mod u1;
 	// sp = s*d = M*k as a matrix-vector product. M is multiplication by
-	// q = d/(2v) mod u, so this is the same map as k*q mod u.
+	// q = d/(2v) mod u1, so this is the same map as k*q mod u1.
     sp0 := k0*m1 + k1*m2 + k2*m3;
     sp1 := k0*m4 + k1*m5 + k2*m6;
     sp2 := k0*m7 + k1*m8 + k2*m9;
@@ -506,18 +506,18 @@ Deg3DBL:= function(u2, u1, u0, v2, v1, v0, f5, f4, f3, f2, f1)
 			w1:= d^-1;
 			s0:= w1*sp0;
 
-			// M2 = (s*(2v) - kp)/u
-			// where kp = (f - v^2)/u
+			// M2 = (s*(2v) - kp)/u1
+			// where kp = (f - v1^2)/u1
 			//M21:= -1;
-			//M20:= s0*h3 - f6 + 2*u2;
+			//M20:= s0*h3 - f6 + 2*u1_2;
 
 			// upp = s^2 + M2	(made monic)
-			upp0:= -u2 - u2 - s0^2;
+			upp0:= -u1_2 - u1_2 - s0^2;
 
-			// vpp = (-u*s - v) mod upp
-			vpp0:=  upp0*(upp0*(s0*(upp0 - u2) - v2) + s0*u1 + v1 ) - s0*u0 - v0;
+			// vpp = (-u1*s - v1) mod upp
+			vpp0:=  upp0*(upp0*(s0*(upp0 - u1_2) - v1_2) + s0*u1_1 + v1_1 ) - s0*u1_0 - v1_0;
 
-			if (DBL_DEBUG) then "DBL08"; end if;		// Deg3DBL: gcd(u,2v) = 1 and deg(s) = 0
+			if (DBL_DEBUG) then "DBL08"; end if;		// Deg3DBL: gcd(u1,2v) = 1 and deg(s) = 0
 			return 0, 0, 1, upp0, 0, 0, vpp0;
 		end if;//sp1
 
@@ -530,22 +530,22 @@ Deg3DBL:= function(u2, u1, u0, v2, v1, v0, f5, f4, f3, f2, f1)
 		s0:= w2*sp0;      		// (s0*d)/(s1*d) = s0/s1
 		s1:= w1*(sp1^2);        // (s1*d)^2/((d^2)*s1) = s1^2/s1 = s1
 
-		// M2 = (s*(2v) - kp)/u
-		// where kp = (f - v^2)/u
+		// M2 = (s*(2v) - kp)/u1
+		// where kp = (f - v1^2)/u1
 		//M21:= -w4;
-		//M20:= (t7 + (u2 + u2)*w3)*w3;
+		//M20:= (t7 + (u1_2 + u1_2)*w3)*w3;
 
 		// upp = s^2 + M2	(made monic)
 		upp1:= s0 + s0 - w4;
-		upp0:= s0^2 + (t7 + (u2 + u2)*w3)*w3;
+		upp0:= s0^2 + (t7 + (u1_2 + u1_2)*w3)*w3;
 
-		// vpp = (-u*s - v) mod upp
-		t2:= u2 - s0 + w4;		//w3
-		t3:= s1*(upp0 - u1 + upp1*t2 - s0*u2) - v2;
-		vpp1:= s1*(upp0*t2 - u0 - s0*u1) - upp1*t3 - v1;
-		vpp0:= -s1*(s0*u0) - upp0*t3 - v0;
+		// vpp = (-u1*s - v1) mod upp
+		t2:= u1_2 - s0 + w4;		//w3
+		t3:= s1*(upp0 - u1_1 + upp1*t2 - s0*u1_2) - v1_2;
+		vpp1:= s1*(upp0*t2 - u1_0 - s0*u1_1) - upp1*t3 - v1_1;
+		vpp0:= -s1*(s0*u1_0) - upp0*t3 - v1_0;
 
-		if (DBL_DEBUG) then "DBL09"; end if;		// Deg3DBL: gcd(u,2v) = 1 and deg(s) = 1
+		if (DBL_DEBUG) then "DBL09"; end if;		// Deg3DBL: gcd(u1,2v) = 1 and deg(s) = 1
 		return 0, 1, upp1, upp0, 0, vpp1, vpp0;
 	end if;//sp2
 	
@@ -559,19 +559,19 @@ Deg3DBL:= function(u2, u1, u0, v2, v1, v0, f5, f4, f3, f2, f1)
 	s1:= sp1*w2;      // (s1*d)/(s2*d) = s1/s2
 	s2:= (sp2^2)*w1;        // ((s2*d)^2)/((d^2)*s2)) = s2^2/s2 = s2
 
-	// q = u/s
-	q0:= u2 - s1;		//s2
+	// q = u1/s
+	q0:= u1_2 - s1;		//s2
 	
-	// r = u mod s
-	r1:= (u1 - s0 - s1*q0)*s2;		//s2
-	r0:= (u0 - s0*q0)*s2;			//s2
+	// r = u1 mod s
+	r1:= (u1_1 - s0 - s1*q0)*s2;		//s2
+	r0:= (u1_0 - s0*q0)*s2;			//s2
 
-	// kp = (f - v^2)/u
-	//kp3:= f6 - u2;
-	//kp2:= f5 - u1 - f6*u2 - h3*v2 + u2^2;
+	// kp = (f - v1^2)/u1
+	//kp3:= f6 - u1_2;
+	//kp2:= f5 - u1_1 - f6*u1_2 - h3*v1_2 + u1_2^2;
 
-	// M2 = (r*(2v) + kp*q)/u
-	t6:= -u2 - u2;	
+	// M2 = (r*(2v) + kp*q)/u1
+	t6:= -u1_2 - u1_2;	
 	//M22:= q1;													
 	M21:= q0 + t6;				
 	M20:= t11 - s1*t6 + r1*t7;			//s2
@@ -582,47 +582,47 @@ Deg3DBL:= function(u2, u1, u0, v2, v1, v0, f5, f4, f3, f2, f1)
 	upp1:= M20 + M21*q0 - t8 - t8;
 	upp0:= M20*q0 - r0^2;
 	
-	// vpp = (l - v) mod upp, where l = (u*r - upp)/q needs no division:
-	// u*r - upp = r*(u - r) + q*M2 = q*(r*s + M2), so l = r*s + M2 outright.
-	// q0 - u2 = -s1, so the vpp2 bracket is one addition rather than two.
-	vpp2:= -r1*(upp2 - s1) + r0 + w3 - v2;
-	vpp1:= -r1*(upp1 - s0) + r0*s1 + w3*M21 - v1;
-	vpp0:= -r1*upp0 + r0*s0 + w3*M20 - v0;
+	// vpp = (l - v1) mod upp, where l = (u1*r - upp)/q needs no division:
+	// u1*r - upp = r*(u1 - r) + q*M2 = q*(r*s + M2), so l = r*s + M2 outright.
+	// q0 - u1_2 = -s1, so the vpp2 bracket is one addition rather than two.
+	vpp2:= -r1*(upp2 - s1) + r0 + w3 - v1_2;
+	vpp1:= -r1*(upp1 - s0) + r0*s1 + w3*M21 - v1_1;
+	vpp0:= -r1*upp0 + r0*s0 + w3*M20 - v1_0;
 
-	if (DBL_DEBUG) then "DBL10"; end if;		// Deg3DBL: gcd(u,2v) = 1 and deg(s) = 2
+	if (DBL_DEBUG) then "DBL10"; end if;		// Deg3DBL: gcd(u1,2v) = 1 and deg(s) = 2
 	return 1, upp2, upp1, upp0, vpp2, vpp1, vpp0;
 end function;
 
 
 ///////////////////////////////////////////////////////////////////////////////
 // DBL():
-// Input: u, v:       Mumford coordinates of the divisor, any degree
+// Input: u1, v1:       Mumford coordinates of the divisor, any degree
 //        f:          curve polynomial
 //
 // Output: Mumford coordinates upp3, upp2, upp1, upp0, vpp2, vpp1, vpp0 for D3 = 2*D
 //
 // Description: Dispatches on the operand degree to the Deg*DBL cases above.
 ///////////////////////////////////////////////////////////////////////////////
-DBL:= function(u, v, f)//startIGNORE
+DBL:= function(u1, v1, f)//startIGNORE
 
     f5:= Coeff(f, 5); f4:= Coeff(f, 4); f3:= Coeff(f, 3); f2:= Coeff(f, 2); f1:= Coeff(f, 1); f0:= Coeff(f, 0);
 
         
-    u3:= Coeff(u,3); u2:= Coeff(u,2); u1:= Coeff(u,1); u0:= Coeff(u,0);
-    v2:= Coeff(v,2); v1:= Coeff(v,1); v0:= Coeff(v,0);
+    u1_3:= Coeff(u1,3); u1_2:= Coeff(u1,2); u1_1:= Coeff(u1,1); u1_0:= Coeff(u1,0);
+    v1_2:= Coeff(v1,2); v1_1:= Coeff(v1,1); v1_0:= Coeff(v1,0);
 
     // handler
-    if (not IsZero(u3)) then
-        return Deg3DBL(u2, u1, u0, v2, v1, v0, f5, f4, f3, f2, f1);
+    if (not IsZero(u1_3)) then
+        return Deg3DBL(u1_2, u1_1, u1_0, v1_2, v1_1, v1_0, f5, f4, f3, f2, f1);
 
-    elif (not IsZero(u2)) then
-        return Deg2DBL(u1, u0, v1, v0, f5, f4, f3, f2, f1);
+    elif (not IsZero(u1_2)) then
+        return Deg2DBL(u1_1, u1_0, v1_1, v1_0, f5, f4, f3, f2, f1);
         
-    elif (not IsZero(u1)) then
-        return Deg1DBL(u0, v0, f5, f4, f3, f2, f1);
+    elif (not IsZero(u1_1)) then
+        return Deg1DBL(u1_0, v1_0, f5, f4, f3, f2, f1);
                 
     else
-        return u3, u2, u1, u0, v2, v1, v0;
+        return u1_3, u1_2, u1_1, u1_0, v1_2, v1_1, v1_0;
 
     end if;    
 end function;//endIGNORE

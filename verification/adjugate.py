@@ -955,7 +955,7 @@ def reference_over(F, args):
 # ===========================================================================
 
 def shipped_7(t1, t4, t7, up0, up1, up2):
-    """arb_ramifiedG3_ADD.mag, `t1:= u0 - up0;` .. `d:= t1*m1 + t4*m2 + t7*m3;`.
+    """arb_ramifiedG3_ADD.mag, `t1:= u1_0 - u2_0;` .. `d:= t1*m1 + t4*m2 + t7*m3;`.
 
     That is the whole block above the `d eq 0` guard. Anchored on its text and
     not on line numbers: these files are under active edit and every number
@@ -982,7 +982,7 @@ def shipped_7(t1, t4, t7, up0, up1, up2):
 
 
 def shipped_7_dbl(t1, t4, t7, up0, up1, up2):
-    """arb_ramifiedG3_DBL.mag, `ta := u2*d2;` .. `d := t1*m1 + t4*m2 + t2*m8;`.
+    """arb_ramifiedG3_DBL.mag, `ta := u1_2*d2;` .. `d := t1*m1 + t4*m2 + t2*m8;`.
 
     The same block written differently.
 
@@ -1058,7 +1058,7 @@ def split_q_col1(t1, t4, t7, up0, up1, up2):
 
 
 def split_q(t1, t4, t7, up0, up1, up2):
-    """arb_splitG3_ADD.mag, `t2 := -up0*t7;` .. `d := t1*m1 + t4*m2 + t2*m8;`.
+    """arb_splitG3_ADD.mag, `t2 := -u2_0*t7;` .. `d := t1*m1 + t4*m2 + t2*m8;`.
 
     The split route as shipped SINCE C4, and textually the ramified block with
     `up` for `u`: bottom row of the adjugate from columns 1 and 2 of T, then six
@@ -1952,21 +1952,21 @@ def section_bound(primes=(2, 3, 5, 7, 11), verbose=False):
 # ===========================================================================
 
 # (candidate, file, first statement, last statement, {mag name: our name})
+SECOND = {"u2_0": "up0", "u2_1": "up1", "u2_2": "up2"}
+FIRST = {"u1_0": "up0", "u1_1": "up1", "u1_2": "up2"}
 MAG_BLOCKS = (
     ("shipped_7", "g3/ramifiedModel/g3Formulas/arb_ramifiedG3_ADD.mag",
-     "t2:= -up0*t7;", "d:= t1*m1 + t4*m2 + t2*m8;", {}),
-    # The DBL's block was brought onto the ADD's notation on 2026-08-22, so the
-    # rename map is now nearly empty: `d0/d1/d2` became `t1/t4/t7` and `det`
-    # became `d` in the file itself. Only u -> up remains, the DBL naming its
-    # single divisor u where the ADD's fragment reads the second operand.
+     "t2:= -u2_0*t7;", "d:= t1*m1 + t4*m2 + t2*m8;", SECOND),
+    # The DBL's block was brought onto the ADD's notation on 2026-08-22: `d0/d1/d2`
+    # became `t1/t4/t7` and `det` became `d` in the file itself. The ADD's
+    # fragment reads the second operand u2, the DBL's its only divisor u1.
     ("shipped_7_dbl", "g3/ramifiedModel/g3Formulas/arb_ramifiedG3_DBL.mag",
-     "t2 := -u0*t7;", "d := t1*m1 + t4*m2 + t2*m8;",
-     {"u0": "up0", "u1": "up1", "u2": "up2"}),
+     "t2 := -u1_0*t7;", "d := t1*m1 + t4*m2 + t2*m8;", FIRST),
     ("split_q", "g3/splitModel/negReduced/g3Formulas/arb_splitG3_ADD.mag",
-     "t2 := -up0*t7;", "d := t1*m1 + t4*m2 + t2*m8;", {}),
+     "t2 := -u2_0*t7;", "d := t1*m1 + t4*m2 + t2*m8;", SECOND),
 )
 
-# The three `t1 = u0 - up0` differences are deliberately outside every anchor
+# The three `t1 = u1_0 - u2_0` differences are deliberately outside every anchor
 # range: they are paid before the fragment and the files' comments do not count
 # them, which is the whole reason 9A appears against text performing twelve.
 MAG_PRIME = 1000003

@@ -569,7 +569,7 @@ count cannot come from a curve the formulas do not claim. The other counters in 
 `opcount.py`, `opcount-odd-add.py`, `drive-deg33add-opcount.py` — run
 hand-written Python transcriptions of the formulas instead, and **they
 over-count**. The clearest demonstration is small enough to check by eye: for
-nch2 `Deg12ADD`'s typical path they report `8M 3S 2I 8A`, claiming two
+nch2 `Deg21ADD`'s typical path they report `8M 3S 2I 8A`, claiming two
 inversions for an operation that provably needs one; the source, counted by
 hand and by two independent interpreters, is `6M 1S 8A 1I`. (`dbl_opcount.py`
 is the exception — it drives the interpreter, and reconciles exactly.)

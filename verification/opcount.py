@@ -240,7 +240,7 @@ def _agrees(fam, cur, V, D1, D2, op, vals):
 def count_family(fam, families, field, target=400, seed=7, verbose=False):
     """{label: {"modal":…, "share":…, "n":…, "dist":…}} keyed by operation shape.
 
-    Keyed by degree pattern -- "2DBL", "12ADD", "2ADD" -- because that is how the
+    Keyed by degree pattern -- "2DBL", "21ADD", "2ADD" -- because that is how the
     published tables are indexed, and because a lump "ADD" figure would average
     over operations the thesis prices separately.
 
@@ -299,7 +299,7 @@ def count_family(fam, families, field, target=400, seed=7, verbose=False):
     # The shapes the published tables price: each degree on its own for doubling,
     # and each unordered pair for addition.
     dbl_shapes = [(d,) for d in range(1, g + 1)]
-    add_shapes = [(i, j) for i in range(1, g + 1) for j in range(i, g + 1)]
+    add_shapes = [(i, j) for i in range(1, g + 1) for j in range(1, i + 1)]
     per_shape = max(8, target // max(1, len(dbl_shapes) + len(add_shapes)))
 
     with conventions(fam.add_path, fam.dbl_path):
@@ -502,7 +502,7 @@ def _count_split(fam, families, field, target=400, seed=7, verbose=False):
     # not a doubling one, and 0 + 0 is priced nowhere, so it is excluded.
     dbl_shapes = [(d, n) for d in range(1, g + 1) for n in range(0, g - d + 1)]
     add_shapes = [((i, ni), (j, nj))
-                  for i in range(0, g + 1) for j in range(i, g + 1)
+                  for i in range(0, g + 1) for j in range(0, i + 1)
                   if (i, j) != (0, 0)
                   for ni in range(0, g - i + 1) for nj in range(0, g - j + 1)]
     per_shape = max(4, target // max(1, len(dbl_shapes) + len(add_shapes)))
@@ -585,7 +585,7 @@ def _count_split(fam, families, field, target=400, seed=7, verbose=False):
 
 
 def _label(op, degs):
-    """"2DBL", "12ADD", "2ADD" -- the thesis's own row naming."""
+    """"2DBL", "21ADD", "2ADD": the input degrees, higher first."""
     return "".join(str(d) for d in degs) + op
 
 
@@ -617,7 +617,7 @@ def _numer(d, Z, g, weights):
 
 
 def _split_label(op, shape):
-    """"3DBL n=0", "13ADD n=2,0" -- degree shape plus the balancing weights.
+    """"3DBL n=0", "31ADD n=0,2" -- degree shape plus the balancing weights.
 
     The weight suffix is not decoration: it is what distinguishes the published
     rows from one another within a degree. See `_count_split`.
