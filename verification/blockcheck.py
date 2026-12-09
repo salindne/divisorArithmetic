@@ -58,8 +58,8 @@ The two divisor degrees are read out of the function's signature, so `--function
 reaches all six blocks in each file, and `add_functions` discovers which six they
 are.  `selftest.py`'s `blocks` section drives all twelve.  At its settings,
 `--curves=4 --pairs=6 --seed 11`, all twelve agree over 9,061 comparisons: `arb`
-752/744/973/618/906/1158 and `nch2` 529/528/764/486/738/865 for Deg1ADD, Deg12ADD,
-Deg2ADD, Deg13ADD, Deg23ADD, Deg3ADD.  The seed is named because a comparison
+752/744/973/618/906/1158 and `nch2` 529/528/764/486/738/865 for Deg1ADD, Deg21ADD,
+Deg2ADD, Deg31ADD, Deg32ADD, Deg3ADD.  The seed is named because a comparison
 count is a property of the run, not of the formulas: at the CLI default `--seed 1`
 the same twelve agree over 8,904.  Quote one only with its settings.
 
@@ -314,20 +314,21 @@ def degrees_and_args(sig):
     with it: PR10 reorders these, and a table here would keep passing.
     """
     params = [p.strip() for p in sig.split(",") if p.strip()]
-    pat = re.compile(r"^(up|vp|u|v|f|h)(\d+)$")
+    pat = re.compile(r"^(u1_|v1_|u2_|v2_|f|h)(\d+)$")
+    harness = {"u1_": "u", "v1_": "v", "u2_": "up", "v2_": "vp", "f": "f", "h": "h"}
     args, du, dup = [], -1, -1
     for p in params:
         m = pat.match(p)
         if not m:
             raise ValueError("unrecognised parameter %r" % p)
         var, idx = m.group(1), int(m.group(2))
-        if var == "u":
+        if var == "u1_":
             du = max(du, idx)
-        elif var == "up":
+        elif var == "u2_":
             dup = max(dup, idx)
-        args.append("Coeff(%s,%d)" % (var, idx))
+        args.append("Coeff(%s,%d)" % (harness[var], idx))
     if du < 0 or dup < 0:
-        raise ValueError("signature names no u/up coefficients: %r" % sig)
+        raise ValueError("signature names no u1/u2 coefficients: %r" % sig)
     return (du + 1, dup + 1), args
 
 

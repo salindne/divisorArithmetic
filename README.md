@@ -64,7 +64,7 @@ Against Lange 2005, the standard reference, in the 4 coordinate affine setting.
 </thead>
 <tbody>
 <tr><td><b>2DBL</b></td><td>22</td><td>6</td><td>56</td><td>3</td><td>22</td><td>4</td><td>42</td><td>2</td></tr>
-<tr><td><b>12ADD</b></td><td>10</td><td>1</td><td>25</td><td>0</td><td>9</td><td>1</td><td>22</td><td>0</td></tr>
+<tr><td><b>21ADD</b></td><td>10</td><td>1</td><td>25</td><td>0</td><td>9</td><td>1</td><td>22</td><td>0</td></tr>
 <tr><td><b>2ADD</b></td><td>22</td><td>3</td><td>40</td><td>0</td><td>21</td><td>2</td><td>31</td><td>0</td></tr>
 </tbody>
 </table>
@@ -81,7 +81,7 @@ Against Erickson, Jacobson and Stein 2011.
 <tbody>
 <tr><td><b>2DBL</b></td><td>30</td><td>2</td><td>50</td><td>10</td><td>30</td><td>2</td><td>44</td><td>8</td></tr>
 <tr><td><b>2ADD</b></td><td>27</td><td>1</td><td>37</td><td>3</td><td>27</td><td>1</td><td>37</td><td>3</td></tr>
-<tr><td><b>12ADD</b></td><td>17</td><td>2</td><td>30</td><td>6</td><td>14</td><td>2</td><td>26</td><td>3</td></tr>
+<tr><td><b>21ADD</b></td><td>17</td><td>2</td><td>30</td><td>6</td><td>14</td><td>2</td><td>26</td><td>3</td></tr>
 <tr><td><b>1ADD</b></td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>5</td><td>0</td></tr>
 </tbody>
 </table>
@@ -234,20 +234,18 @@ Formula files live in a `g2Formulas/` or `g3Formulas/` subdirectory of each mode
 
 Tester filenames are inconsistently cased, historically: genus 2 uses `*_whiteBox_tester.mag` with a capital B, genus 3 uses `*_whitebox_tester.mag`.
 
-**`Deg<i><j>ADD` names the degrees of the two input divisors, and one family disagrees about the order, so check before comparing.**
-
-**The digits are positional: the smaller-degree divisor arrives first, in every family.**  Coefficients within an operand descend.
+**`Deg<i><j>ADD` names the degrees of the two input divisors in argument order, and the higher degree comes first in every family.**  Coefficients within an operand descend.
 
 | | example |
 |---|---|
-| genus 2 ramified | `Deg12ADD(u0, v0, up1, up0, vp1, vp0, …)` |
-| genus 2 split, both bases | `Deg12ADD(u0, v0, up1, up0, vp1, vp0, ccs)` |
-| genus 3 ramified | `Deg23ADD(u1, u0, v1, v0, up2, up1, up0, vp2, vp1, vp0, …)` |
-| genus 3 split | `Deg23ADD(u1, u0, v1, v0, up2, up1, up0, vp2, vp1, vp0, ccs)` |
+| genus 2 ramified | `Deg21ADD(u1_1, u1_0, v1_1, v1_0, u2_0, v2_0, …)` |
+| genus 2 split, both bases | `Deg21ADD(u1_1, u1_0, v1_1, v1_0, u2_0, v2_0, ccs)` |
+| genus 3 ramified | `Deg32ADD(u1_2, u1_1, u1_0, v1_2, v1_1, v1_0, u2_1, u2_0, v2_1, v2_0, …)` |
+| genus 3 split | `Deg32ADD(u1_2, u1_1, u1_0, v1_2, v1_1, v1_0, u2_1, u2_0, v2_1, v2_0, ccs)` |
 
-So reading a name tells you what the inputs are, and the two `Deg12ADD` forms above differ only in their curve-constant tail.  Genus-3 split was the last family to bind the larger divisor first, and genus-2 split the last to write coefficients ascending; both were aligned together, the second having contradicted its own `Deg2DBL` in the same file.
+Inputs are named as in the thesis pseudocode: the first divisor is `u1, v1` with coefficients `u1_k, v1_k`, the second `u2, v2`, and a doubling's input is `u1, v1`.  On the split model a degree 0 operand has no coordinates, so `Deg10ADDUP` and the other degree 0 cases take the first divisor only.  Operation count labels follow the names: `21ADD`, and `31ADD n=0,2` with the weights in the same order.  Before v1.0.3 the smaller degree came first and the inputs were `u, v, up, vp`.
 
-Same-degree cases are spelled with a single digit throughout: `Deg1ADD` for 1+1, `Deg2ADD` for 2+2, `Deg3ADD` for 3+3.  The genus-3 models spelled the middle one `Deg22ADD` until it was collapsed with the reorder above.  Doubling matches: `Deg1DBL`, `Deg2DBL`, `Deg3DBL`.
+Same-degree cases are spelled with a single digit throughout: `Deg1ADD` for 1+1, `Deg2ADD` for 2+2, `Deg3ADD` for 3+3.  Doubling matches: `Deg1DBL`, `Deg2DBL`, `Deg3DBL`.
 
 **The reference implementation is duplicated.**  `reduced_basis_arithmetic.mag` exists in 8 copies across the tree in 5 byte-distinct versions, and genus 3 additionally has a separate 730-line `poly_balanced_arithmetic.mag`.  The copy under [g2/splitModel/negReduced/](g2/splitModel/negReduced/reduced_basis_arithmetic.mag) is what the genus-2 testers assert against.  Which copy is authoritative for a given consumer is currently implicit, so check before trusting any cross-comparison.
 
@@ -485,7 +483,7 @@ Operation costs for every non-degenerate function, measured as in [Typical Case 
 </thead>
 <tbody>
 <tr><td><b>11ADD</b></td><td>3</td><td>0</td><td>4</td><td>0</td><td>3</td><td>0</td><td>4</td><td>0</td><td>3</td><td>0</td><td>4</td><td>0</td></tr>
-<tr><td><b>12ADD</b></td><td>9</td><td>1</td><td>22</td><td>0</td><td>8</td><td>2</td><td>15</td><td>0</td><td>8</td><td>1</td><td>19</td><td>0</td></tr>
+<tr><td><b>21ADD</b></td><td>9</td><td>1</td><td>22</td><td>0</td><td>8</td><td>2</td><td>15</td><td>0</td><td>8</td><td>1</td><td>19</td><td>0</td></tr>
 <tr><td><b>22ADD</b></td><td>21</td><td>2</td><td>31</td><td>0</td><td>21</td><td>2</td><td>23</td><td>0</td><td>20</td><td>3</td><td>26</td><td>0</td></tr>
 <tr><td><b>1DBL</b></td><td>4</td><td>1</td><td>15</td><td>3</td><td>3</td><td>1</td><td>9</td><td>1</td><td>2</td><td>2</td><td>5</td><td>2</td></tr>
 <tr><td><b>2DBL</b></td><td>22</td><td>4</td><td>42</td><td>2</td><td>21</td><td>5</td><td>25</td><td>0</td><td>21</td><td>4</td><td>24</td><td>0</td></tr>
@@ -501,10 +499,10 @@ Operation costs for every non-degenerate function, measured as in [Typical Case 
 </thead>
 <tbody>
 <tr><td><b>11ADD</b></td><td>3</td><td>0</td><td>4</td><td>0</td><td>3</td><td>0</td><td>4</td><td>0</td><td>3</td><td>0</td><td>3</td><td>0</td></tr>
-<tr><td><b>12ADD</b></td><td>6</td><td>1</td><td>8</td><td>0</td><td>6</td><td>1</td><td>8</td><td>0</td><td>6</td><td>1</td><td>7</td><td>0</td></tr>
-<tr><td><b>13ADD</b></td><td>18</td><td>1</td><td>39</td><td>0</td><td>16</td><td>3</td><td>28</td><td>0</td><td>15</td><td>2</td><td>33</td><td>0</td></tr>
+<tr><td><b>21ADD</b></td><td>6</td><td>1</td><td>8</td><td>0</td><td>6</td><td>1</td><td>8</td><td>0</td><td>6</td><td>1</td><td>7</td><td>0</td></tr>
+<tr><td><b>31ADD</b></td><td>18</td><td>1</td><td>39</td><td>0</td><td>16</td><td>3</td><td>28</td><td>0</td><td>15</td><td>2</td><td>33</td><td>0</td></tr>
 <tr><td><b>22ADD</b></td><td>25</td><td>1</td><td>41</td><td>0</td><td>24</td><td>2</td><td>33</td><td>0</td><td>23</td><td>2</td><td>35</td><td>0</td></tr>
-<tr><td><b>23ADD</b></td><td>36</td><td>3</td><td>55</td><td>0</td><td>35</td><td>4</td><td>45</td><td>0</td><td>34</td><td>4</td><td>46</td><td>1</td></tr>
+<tr><td><b>32ADD</b></td><td>36</td><td>3</td><td>55</td><td>0</td><td>35</td><td>4</td><td>45</td><td>0</td><td>34</td><td>4</td><td>46</td><td>1</td></tr>
 <tr><td><b>33ADD</b></td><td>53</td><td>3</td><td>71</td><td>1</td><td>53</td><td>3</td><td>59</td><td>0</td><td>51</td><td>3</td><td>62</td><td>0</td></tr>
 <tr><td><b>1DBL</b></td><td>7</td><td>1</td><td>24</td><td>4</td><td>5</td><td>1</td><td>15</td><td>1</td><td>4</td><td>2</td><td>7</td><td>2</td></tr>
 <tr><td><b>2DBL</b></td><td>28</td><td>4</td><td>70</td><td>9</td><td>25</td><td>4</td><td>44</td><td>0</td><td>21</td><td>4</td><td>38</td><td>5</td></tr>
@@ -520,16 +518,16 @@ Operation costs for every non-degenerate function, measured as in [Typical Case 
 <tr><th>M</th><th>S</th><th>A</th><th>C</th><th>M</th><th>S</th><th>A</th><th>C</th><th>M</th><th>S</th><th>A</th><th>C</th></tr>
 </thead>
 <tbody>
-<tr><td><b>01ADD n=0,0</b></td><td>4</td><td>0</td><td>9</td><td>3</td><td>3</td><td>1</td><td>7</td><td>2</td><td>3</td><td>1</td><td>7</td><td>2</td></tr>
-<tr><td><b>01ADD n=2,1</b></td><td>4</td><td>0</td><td>13</td><td>3</td><td>3</td><td>1</td><td>9</td><td>2</td><td>3</td><td>1</td><td>8</td><td>2</td></tr>
-<tr><td><b>02ADD n=0,0</b></td><td>6</td><td>0</td><td>17</td><td>3</td><td>4</td><td>2</td><td>12</td><td>0</td><td>5</td><td>1</td><td>11</td><td>0</td></tr>
-<tr><td><b>02ADD n=2,0</b></td><td>6</td><td>0</td><td>17</td><td>3</td><td>4</td><td>2</td><td>12</td><td>0</td><td>5</td><td>1</td><td>11</td><td>0</td></tr>
+<tr><td><b>10ADD n=0,0</b></td><td>4</td><td>0</td><td>9</td><td>3</td><td>3</td><td>1</td><td>7</td><td>2</td><td>3</td><td>1</td><td>7</td><td>2</td></tr>
+<tr><td><b>10ADD n=1,2</b></td><td>4</td><td>0</td><td>13</td><td>3</td><td>3</td><td>1</td><td>9</td><td>2</td><td>3</td><td>1</td><td>8</td><td>2</td></tr>
+<tr><td><b>20ADD n=0,0</b></td><td>6</td><td>0</td><td>17</td><td>3</td><td>4</td><td>2</td><td>12</td><td>0</td><td>5</td><td>1</td><td>11</td><td>0</td></tr>
+<tr><td><b>20ADD n=0,2</b></td><td>6</td><td>0</td><td>17</td><td>3</td><td>4</td><td>2</td><td>12</td><td>0</td><td>5</td><td>1</td><td>11</td><td>0</td></tr>
 <tr><td><b>11ADD n=0,0</b></td><td>11</td><td>2</td><td>19</td><td>4</td><td>9</td><td>4</td><td>17</td><td>1</td><td>9</td><td>4</td><td>15</td><td>1</td></tr>
 <tr><td><b>11ADD n=0,1</b></td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>4</td><td>0</td></tr>
 <tr><td><b>11ADD n=1,0</b></td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>4</td><td>0</td></tr>
 <tr><td><b>11ADD n=1,1</b></td><td>9</td><td>2</td><td>20</td><td>3</td><td>9</td><td>2</td><td>16</td><td>1</td><td>8</td><td>3</td><td>14</td><td>1</td></tr>
-<tr><td><b>12ADD n=0,0</b></td><td>15</td><td>2</td><td>30</td><td>5</td><td>15</td><td>2</td><td>26</td><td>0</td><td>14</td><td>3</td><td>22</td><td>0</td></tr>
-<tr><td><b>12ADD n=1,0</b></td><td>14</td><td>2</td><td>26</td><td>3</td><td>14</td><td>2</td><td>22</td><td>0</td><td>14</td><td>2</td><td>19</td><td>0</td></tr>
+<tr><td><b>21ADD n=0,0</b></td><td>15</td><td>2</td><td>30</td><td>5</td><td>15</td><td>2</td><td>26</td><td>0</td><td>14</td><td>3</td><td>22</td><td>0</td></tr>
+<tr><td><b>21ADD n=0,1</b></td><td>14</td><td>2</td><td>26</td><td>3</td><td>14</td><td>2</td><td>22</td><td>0</td><td>14</td><td>2</td><td>19</td><td>0</td></tr>
 <tr><td><b>22ADD n=0,0</b></td><td>27</td><td>1</td><td>37</td><td>3</td><td>26</td><td>2</td><td>36</td><td>0</td><td>27</td><td>1</td><td>34</td><td>0</td></tr>
 <tr><td><b>1DBL n=0</b></td><td>12</td><td>2</td><td>20</td><td>3</td><td>10</td><td>3</td><td>19</td><td>1</td><td>11</td><td>3</td><td>14</td><td>1</td></tr>
 <tr><td><b>1DBL n=1</b></td><td>14</td><td>2</td><td>26</td><td>4</td><td>12</td><td>3</td><td>23</td><td>1</td><td>11</td><td>4</td><td>16</td><td>1</td></tr>
@@ -545,17 +543,17 @@ Operation costs for every non-degenerate function, measured as in [Typical Case 
 <tr><th>M</th><th>S</th><th>A</th><th>C</th><th>M</th><th>S</th><th>A</th><th>C</th><th>M</th><th>S</th><th>A</th><th>C</th></tr>
 </thead>
 <tbody>
-<tr><td><b>01ADD n=0,0</b></td><td>33</td><td>2</td><td>48</td><td>21</td><td>30</td><td>4</td><td>37</td><td>7</td><td>31</td><td>3</td><td>37</td><td>11</td></tr>
-<tr><td><b>01ADD n=0,1</b></td><td>8</td><td>0</td><td>17</td><td>5</td><td>6</td><td>1</td><td>14</td><td>3</td><td>6</td><td>1</td><td>12</td><td>3</td></tr>
-<tr><td><b>01ADD n=1,0</b></td><td>8</td><td>0</td><td>17</td><td>5</td><td>6</td><td>1</td><td>14</td><td>3</td><td>6</td><td>1</td><td>12</td><td>3</td></tr>
-<tr><td><b>01ADD n=3,2</b></td><td>8</td><td>0</td><td>12</td><td>4</td><td>6</td><td>1</td><td>10</td><td>3</td><td>6</td><td>1</td><td>10</td><td>3</td></tr>
-<tr><td><b>02ADD n=0,0</b></td><td>37</td><td>2</td><td>54</td><td>21</td><td>33</td><td>5</td><td>42</td><td>6</td><td>34</td><td>4</td><td>39</td><td>10</td></tr>
-<tr><td><b>02ADD n=0,1</b></td><td>10</td><td>0</td><td>23</td><td>6</td><td>8</td><td>2</td><td>19</td><td>2</td><td>9</td><td>1</td><td>17</td><td>2</td></tr>
-<tr><td><b>02ADD n=1,0</b></td><td>10</td><td>0</td><td>23</td><td>6</td><td>8</td><td>2</td><td>19</td><td>2</td><td>9</td><td>1</td><td>17</td><td>2</td></tr>
-<tr><td><b>02ADD n=3,1</b></td><td>10</td><td>0</td><td>23</td><td>6</td><td>9</td><td>1</td><td>21</td><td>2</td><td>9</td><td>1</td><td>20</td><td>2</td></tr>
-<tr><td><b>03ADD n=0,0</b></td><td>40</td><td>2</td><td>60</td><td>22</td><td>36</td><td>5</td><td>44</td><td>3</td><td>37</td><td>3</td><td>46</td><td>9</td></tr>
-<tr><td><b>03ADD n=1,0</b></td><td>11</td><td>0</td><td>29</td><td>7</td><td>9</td><td>1</td><td>21</td><td>0</td><td>9</td><td>1</td><td>21</td><td>2</td></tr>
-<tr><td><b>03ADD n=3,0</b></td><td>11</td><td>0</td><td>29</td><td>7</td><td>9</td><td>1</td><td>21</td><td>0</td><td>9</td><td>1</td><td>21</td><td>2</td></tr>
+<tr><td><b>10ADD n=0,0</b></td><td>33</td><td>2</td><td>48</td><td>21</td><td>30</td><td>4</td><td>37</td><td>7</td><td>31</td><td>3</td><td>37</td><td>11</td></tr>
+<tr><td><b>10ADD n=0,1</b></td><td>8</td><td>0</td><td>17</td><td>5</td><td>6</td><td>1</td><td>14</td><td>3</td><td>6</td><td>1</td><td>12</td><td>3</td></tr>
+<tr><td><b>10ADD n=1,0</b></td><td>8</td><td>0</td><td>17</td><td>5</td><td>6</td><td>1</td><td>14</td><td>3</td><td>6</td><td>1</td><td>12</td><td>3</td></tr>
+<tr><td><b>10ADD n=2,3</b></td><td>8</td><td>0</td><td>12</td><td>4</td><td>6</td><td>1</td><td>10</td><td>3</td><td>6</td><td>1</td><td>10</td><td>3</td></tr>
+<tr><td><b>20ADD n=0,0</b></td><td>37</td><td>2</td><td>54</td><td>21</td><td>33</td><td>5</td><td>42</td><td>6</td><td>34</td><td>4</td><td>39</td><td>10</td></tr>
+<tr><td><b>20ADD n=0,1</b></td><td>10</td><td>0</td><td>23</td><td>6</td><td>8</td><td>2</td><td>19</td><td>2</td><td>9</td><td>1</td><td>17</td><td>2</td></tr>
+<tr><td><b>20ADD n=1,0</b></td><td>10</td><td>0</td><td>23</td><td>6</td><td>8</td><td>2</td><td>19</td><td>2</td><td>9</td><td>1</td><td>17</td><td>2</td></tr>
+<tr><td><b>20ADD n=1,3</b></td><td>10</td><td>0</td><td>23</td><td>6</td><td>9</td><td>1</td><td>21</td><td>2</td><td>9</td><td>1</td><td>20</td><td>2</td></tr>
+<tr><td><b>30ADD n=0,0</b></td><td>40</td><td>2</td><td>60</td><td>22</td><td>36</td><td>5</td><td>44</td><td>3</td><td>37</td><td>3</td><td>46</td><td>9</td></tr>
+<tr><td><b>30ADD n=0,1</b></td><td>11</td><td>0</td><td>29</td><td>7</td><td>9</td><td>1</td><td>21</td><td>0</td><td>9</td><td>1</td><td>21</td><td>2</td></tr>
+<tr><td><b>30ADD n=0,3</b></td><td>11</td><td>0</td><td>29</td><td>7</td><td>9</td><td>1</td><td>21</td><td>0</td><td>9</td><td>1</td><td>21</td><td>2</td></tr>
 <tr><td><b>11ADD n=0,0</b></td><td>41</td><td>4</td><td>57</td><td>23</td><td>38</td><td>6</td><td>46</td><td>8</td><td>38</td><td>6</td><td>45</td><td>10</td></tr>
 <tr><td><b>11ADD n=0,1</b></td><td>14</td><td>2</td><td>26</td><td>5</td><td>13</td><td>3</td><td>23</td><td>1</td><td>13</td><td>3</td><td>20</td><td>1</td></tr>
 <tr><td><b>11ADD n=0,2</b></td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>5</td><td>0</td></tr>
@@ -565,21 +563,21 @@ Operation costs for every non-degenerate function, measured as in [Typical Case 
 <tr><td><b>11ADD n=2,0</b></td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>5</td><td>0</td></tr>
 <tr><td><b>11ADD n=2,1</b></td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>5</td><td>0</td></tr>
 <tr><td><b>11ADD n=2,2</b></td><td>17</td><td>2</td><td>25</td><td>5</td><td>15</td><td>4</td><td>23</td><td>1</td><td>15</td><td>4</td><td>21</td><td>1</td></tr>
-<tr><td><b>12ADD n=0,0</b></td><td>47</td><td>5</td><td>67</td><td>22</td><td>44</td><td>7</td><td>54</td><td>6</td><td>44</td><td>7</td><td>50</td><td>9</td></tr>
-<tr><td><b>12ADD n=0,1</b></td><td>18</td><td>3</td><td>36</td><td>6</td><td>17</td><td>4</td><td>30</td><td>1</td><td>17</td><td>4</td><td>28</td><td>1</td></tr>
-<tr><td><b>12ADD n=1,0</b></td><td>18</td><td>3</td><td>36</td><td>6</td><td>17</td><td>4</td><td>30</td><td>1</td><td>17</td><td>4</td><td>28</td><td>1</td></tr>
-<tr><td><b>12ADD n=1,1</b></td><td>6</td><td>1</td><td>10</td><td>0</td><td>6</td><td>1</td><td>10</td><td>0</td><td>6</td><td>1</td><td>10</td><td>0</td></tr>
-<tr><td><b>12ADD n=2,0</b></td><td>6</td><td>1</td><td>10</td><td>0</td><td>6</td><td>1</td><td>10</td><td>0</td><td>6</td><td>1</td><td>10</td><td>0</td></tr>
-<tr><td><b>12ADD n=2,1</b></td><td>20</td><td>3</td><td>39</td><td>7</td><td>19</td><td>4</td><td>36</td><td>1</td><td>18</td><td>5</td><td>33</td><td>1</td></tr>
-<tr><td><b>13ADD n=0,0</b></td><td>53</td><td>4</td><td>74</td><td>22</td><td>49</td><td>7</td><td>62</td><td>3</td><td>51</td><td>5</td><td>56</td><td>7</td></tr>
-<tr><td><b>13ADD n=1,0</b></td><td>22</td><td>2</td><td>43</td><td>7</td><td>21</td><td>3</td><td>36</td><td>0</td><td>22</td><td>2</td><td>33</td><td>0</td></tr>
-<tr><td><b>13ADD n=2,0</b></td><td>25</td><td>2</td><td>49</td><td>8</td><td>23</td><td>4</td><td>42</td><td>0</td><td>23</td><td>4</td><td>40</td><td>0</td></tr>
+<tr><td><b>21ADD n=0,0</b></td><td>47</td><td>5</td><td>67</td><td>22</td><td>44</td><td>7</td><td>54</td><td>6</td><td>44</td><td>7</td><td>50</td><td>9</td></tr>
+<tr><td><b>21ADD n=0,1</b></td><td>18</td><td>3</td><td>36</td><td>6</td><td>17</td><td>4</td><td>30</td><td>1</td><td>17</td><td>4</td><td>28</td><td>1</td></tr>
+<tr><td><b>21ADD n=0,2</b></td><td>6</td><td>1</td><td>10</td><td>0</td><td>6</td><td>1</td><td>10</td><td>0</td><td>6</td><td>1</td><td>10</td><td>0</td></tr>
+<tr><td><b>21ADD n=1,0</b></td><td>18</td><td>3</td><td>36</td><td>6</td><td>17</td><td>4</td><td>30</td><td>1</td><td>17</td><td>4</td><td>28</td><td>1</td></tr>
+<tr><td><b>21ADD n=1,1</b></td><td>6</td><td>1</td><td>10</td><td>0</td><td>6</td><td>1</td><td>10</td><td>0</td><td>6</td><td>1</td><td>10</td><td>0</td></tr>
+<tr><td><b>21ADD n=1,2</b></td><td>20</td><td>3</td><td>39</td><td>7</td><td>19</td><td>4</td><td>36</td><td>1</td><td>18</td><td>5</td><td>33</td><td>1</td></tr>
+<tr><td><b>31ADD n=0,0</b></td><td>53</td><td>4</td><td>74</td><td>22</td><td>49</td><td>7</td><td>62</td><td>3</td><td>51</td><td>5</td><td>56</td><td>7</td></tr>
+<tr><td><b>31ADD n=0,1</b></td><td>22</td><td>2</td><td>43</td><td>7</td><td>21</td><td>3</td><td>36</td><td>0</td><td>22</td><td>2</td><td>33</td><td>0</td></tr>
+<tr><td><b>31ADD n=0,2</b></td><td>25</td><td>2</td><td>49</td><td>8</td><td>23</td><td>4</td><td>42</td><td>0</td><td>23</td><td>4</td><td>40</td><td>0</td></tr>
 <tr><td><b>22ADD n=0,0</b></td><td>61</td><td>3</td><td>78</td><td>25</td><td>56</td><td>6</td><td>72</td><td>5</td><td>57</td><td>5</td><td>66</td><td>8</td></tr>
 <tr><td><b>22ADD n=0,1</b></td><td>30</td><td>1</td><td>47</td><td>8</td><td>29</td><td>2</td><td>47</td><td>0</td><td>29</td><td>2</td><td>41</td><td>0</td></tr>
 <tr><td><b>22ADD n=1,0</b></td><td>30</td><td>1</td><td>47</td><td>8</td><td>29</td><td>2</td><td>47</td><td>0</td><td>29</td><td>2</td><td>41</td><td>0</td></tr>
 <tr><td><b>22ADD n=1,1</b></td><td>37</td><td>1</td><td>56</td><td>7</td><td>36</td><td>2</td><td>57</td><td>0</td><td>33</td><td>4</td><td>52</td><td>0</td></tr>
-<tr><td><b>23ADD n=0,0</b></td><td>75</td><td>3</td><td>89</td><td>18</td><td>72</td><td>5</td><td>78</td><td>3</td><td>72</td><td>4</td><td>76</td><td>7</td></tr>
-<tr><td><b>23ADD n=1,0</b></td><td>41</td><td>1</td><td>59</td><td>3</td><td>41</td><td>1</td><td>57</td><td>0</td><td>41</td><td>1</td><td>55</td><td>0</td></tr>
+<tr><td><b>32ADD n=0,0</b></td><td>75</td><td>3</td><td>89</td><td>18</td><td>72</td><td>5</td><td>78</td><td>3</td><td>72</td><td>4</td><td>76</td><td>7</td></tr>
+<tr><td><b>32ADD n=0,1</b></td><td>41</td><td>1</td><td>59</td><td>3</td><td>41</td><td>1</td><td>57</td><td>0</td><td>41</td><td>1</td><td>55</td><td>0</td></tr>
 <tr><td><b>33ADD n=0,0</b></td><td>66</td><td>3</td><td>75</td><td>12</td><td>66</td><td>3</td><td>73</td><td>0</td><td>66</td><td>3</td><td>68</td><td>0</td></tr>
 <tr><td><b>1DBL n=0</b></td><td>42</td><td>5</td><td>66</td><td>27</td><td>40</td><td>6</td><td>57</td><td>7</td><td>38</td><td>7</td><td>44</td><td>10</td></tr>
 <tr><td><b>1DBL n=1</b></td><td>7</td><td>1</td><td>19</td><td>6</td><td>7</td><td>1</td><td>15</td><td>3</td><td>7</td><td>1</td><td>14</td><td>3</td></tr>

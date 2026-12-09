@@ -442,7 +442,7 @@ def section_errata(rep, quick):
 
         # 2. the narrow guard itself, reached directly: still errata E1.
         vals = {}
-        for base, poly in (("u", u), ("up", u), ("v", v), ("vp", v),
+        for base, poly in (("u1_", u), ("u2_", u), ("v1_", v), ("v2_", v),
                            ("f", f), ("h", h)):
             for i2 in range(6):
                 vals["%s%d" % (base, i2)] = poly.coeff(i2)
@@ -632,15 +632,15 @@ def section_swap(rep, quick):
         rep.skip("swap", "genus-3 ramified ADD not present")
         return
     text = open(src).read()
-    m = re.search(r"return Deg23ADD\(([^)]*)\);", text)
+    m = re.search(r"return Deg32ADD\(([^)]*)\);", text)
     if not m:
-        rep.skip("swap", "no Deg23ADD call site to mutate")
+        rep.skip("swap", "no Deg32ADD call site to mutate")
         return
     args = [a.strip() for a in m.group(1).split(",")]
-    # Deg23ADD takes the degree-3 divisor's six coefficients then the degree-2
+    # Deg32ADD takes the degree-3 divisor's six coefficients then the degree-2
     # divisor's four. Exchange the two blocks: same values, wrong operand order.
     swapped = args[6:10] + args[0:6] + args[10:]
-    mutated = (text[:m.start()] + "return Deg23ADD(%s);" % ", ".join(swapped)
+    mutated = (text[:m.start()] + "return Deg32ADD(%s);" % ", ".join(swapped)
                + text[m.end():])
     tmp = tempfile.mkdtemp(prefix="selftest-swap-")
     try:
@@ -764,15 +764,15 @@ def section_dispatch(rep, quick):
 
     # Inject the PR5 guard into a copy of the ADD file, then run the full chain.
     text = open(add_src).read()
-    sig = "ADD:= function(u,v,up,vp,f,h)//startIGNORE\n"
+    sig = "ADD:= function(u1,v1,u2,v2,f,h)//startIGNORE\n"
     if sig not in text:
         rep.skip("dispatch", "ADD dispatcher signature not found to inject after")
         return
     # Multi-line, matching the files' own block style -- the interpreter's
     # statement splitter does not accept the one-line if-then-return form, so the
     # real PR5 edits use this shape too.
-    guard = ("    if u eq up and v eq vp then\n"
-             "        return DBL(u,v,f,h);\n"
+    guard = ("    if u1 eq u2 and v1 eq v2 then\n"
+             "        return DBL(u1,v1,f,h);\n"
              "    end if;\n")
     mutated = text.replace(sig, sig + guard, 1)
 
@@ -1263,7 +1263,7 @@ def section_specialisation(rep, quick):
             # have a per-curve operand, and the thesis prices it lower than a
             # general M, never higher.
             #
-            # Measured case that forced this: ch2 genus-3 23ADD reaches
+            # Measured case that forced this: ch2 genus-3 32ADD reaches
             # 34M 4S 1C against arb's 36M 3S 0C -- identical multiplicative work,
             # 39 either way, and nine fewer additions. Under per-column rules that
             # failed on "C 1 > 0", and the only way to pass would have been to
@@ -1349,8 +1349,8 @@ def section_blocks(rep, quick):
     # demonstrated. Two candidates rather than one because the wording of a block
     # is not a stable interface -- if the first idiom is rewritten away the gate
     # should try the next and report which it used, not collapse.
-    CANDIDATES = [("up := ExactQuotient(up,S1);", "CASE #4.2"),
-                  ("u := ExactQuotient(u,S1);", "CASE #4.2")]
+    CANDIDATES = [("u2 := ExactQuotient(u2,S1);", "CASE #4.2"),
+                  ("u1 := ExactQuotient(u1,S1);", "CASE #4.2")]
     # The original F2 defect, kept for the note above.
     DEAD, DEAD_CASE = "upp := upp/LeadingCoefficient(upp);", "CASE #4.1"
 
@@ -1858,7 +1858,7 @@ def section_split_counts(rep, quick):
             # independently, both giving +1M -12A. `Thesis/ERRATA.md` records the
             # divergence; nothing here says the thesis was wrong.
             "33ADD n=0,0": ((66, 3, 75, 12, 1), 2),   # Degree 3, post-C4
-            "13ADD n=1,0": ((22, 2, 43, 7, 1), 2),    # Degree 1 and 3, Up Adjust
+            "31ADD n=0,1": ((22, 2, 43, 7, 1), 2),    # Degree 1 and 3, Up Adjust
             # SUPERSEDED BY C4, same trade as 33ADD above and for the same
             # reason. Published cell (73, 3, 101, 19, 1). Hand-counted and
             # measured independently, both giving +1M -12A: the generic path's
@@ -1871,7 +1871,7 @@ def section_split_counts(rep, quick):
         ("splitpos/g2/arb", 31, {
             "2DBL n=0": ((30, 2, 44, 8, 1), 0),       # Degree 2
             "1DBL n=0": ((12, 2, 20, 3, 1), 0),       # Degree 1 with Up Adjust
-            "12ADD n=1,0": ((14, 2, 26, 3, 1), 2),    # Degree 1 and 2
+            "21ADD n=0,1": ((14, 2, 26, 3, 1), 2),    # Degree 1 and 2
         }),
     ]
 

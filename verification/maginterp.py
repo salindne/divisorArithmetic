@@ -538,7 +538,7 @@ def _split_semis(s):
 def _split_top(s):
     """Split on commas at bracket depth zero.
 
-    `return Deg12ADDUP(u20,v20,u10,u11,v10,v11,ccs);` is one value, not seven; a
+    `return Deg21ADDUP(u1_1,u1_0,v1_1,v1_0,u2_0,v2_0,ccs);` is one value, not seven; a
     naive split on "," tears the call apart into fragments that fail to parse.
     """
     out, depth, cur = [], 0, ""
@@ -680,7 +680,7 @@ def run(blk, env, F, path, funcs=None):
                     run(sub, env, F, path, funcs)
                     break
         else:
-            # A dispatcher's `return Deg12ADD(...)` evaluates to the callee's
+            # A dispatcher's `return Deg21ADD(...)` evaluates to the callee's
             # whole tuple, so splice one level rather than returning a 1-tuple
             # wrapping it.
             vals = []
@@ -726,7 +726,7 @@ class MagmaFn:
         pth = [] if path is None else path
         # Bind the sibling table once. A raw `funcs[name](*args)` inside `ev` drops
         # funcs/F/path, which fails as soon as a Deg* case delegates further
-        # (Deg12ADD -> Deg12ADDUP). Binding keeps one shared `path`, which is what
+        # (Deg21ADD -> Deg21ADDUP). Binding keeps one shared `path`, which is what
         # makes branch coverage account for branches inside nested calls.
         bound = _bind(funcs, pth, F) if funcs else None
         try:
